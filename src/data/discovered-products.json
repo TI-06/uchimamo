@@ -16,7 +16,7 @@
     "shopName": "楽天ビック(ビックカメラ×楽天)",
     "shopCode": "biccamera",
     "discoveredAt": "2026-08-19T15:48:15.690Z",
-    "lastSeenAt": "2026-11-25T02:59:31.139Z"
+    "lastSeenAt": "2026-11-26T02:07:53.303Z"
   },
   {
     "id": "rakuten-yxvjlwdpb246mtaymda4mty",
@@ -169,6 +169,101 @@
     "shopCode": "hcvalor-eshop",
     "discoveredAt": "2026-08-19T15:48:15.690Z",
     "lastSeenAt": "2026-11-18T01:33:53.708Z"
+  },
+  {
+    "id": "rakuten-yxfhcme6mtawmdawnjc",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "aqara:10000067",
+    "name": "Aqara スマートロック J200 ベーシック Matter対応 工事不要 後付け 電子錠 オートロック",
+    "brand": "Aqara",
+    "category": "smart-lock",
+    "price": 14533,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/aqara/cabinet/j200single/main00.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00unkjk.216woade.g00unkjk.216wp838/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Faqara%2Fsmart_lock_j200_new_2_ss%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Faqara%2Fi%2F10000067%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00unkjk.216woade.g00unkjk.216wp838/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Faqara%2Fsmart_lock_j200_new_2_ss%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Faqara%2Fi%2F10000067%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "Aqara公式楽天市場店",
+    "shopCode": "aqara",
+    "discoveredAt": "2026-11-26T02:07:53.303Z",
+    "lastSeenAt": "2026-11-26T02:07:53.303Z"
+  },
+  {
+    "id": "rakuten-ci1rb2ppbwe6mteymja2ndc",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "r-kojima:11220647",
+    "name": "SWITCHBOT SwitchBot 人感センサー ホワイト W1101500GH",
+    "brand": "SwitchBot",
+    "category": "sensor",
+    "price": 3860,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000478/0850007706432_1.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00r8mvk.216wo377.g00r8mvk.216wpf86/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F0850007706432%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11220647%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00r8mvk.216wo377.g00r8mvk.216wpf86/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F0850007706432%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11220647%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "コジマ楽天市場店",
+    "shopCode": "r-kojima",
+    "discoveredAt": "2026-11-26T02:07:53.303Z",
+    "lastSeenAt": "2026-11-26T02:07:53.303Z"
+  },
+  {
+    "id": "rakuten-ywtpymfvby1yojewmdq2mde5",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "akibaoo-r:10046019",
+    "name": "【ノムラテック NOMURATEC】ノムラテック N-1043 二重安全装置付サッシ用補助錠 ウインドロック モンター シルバー",
+    "brand": "ノムラテック",
+    "category": "window-lock",
+    "price": 877,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/akibaoo-r/cabinet/gi66/4909314410061.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00qr6gk.216woa30.g00qr6gk.216wpa4f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakibaoo-r%2Fhm000033119%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fakibaoo-r%2Fi%2F10046019%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00qr6gk.216woa30.g00qr6gk.216wpa4f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakibaoo-r%2Fhm000033119%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fakibaoo-r%2Fi%2F10046019%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "あきばお〜楽天市場支店",
+    "shopCode": "akibaoo-r",
+    "discoveredAt": "2026-11-26T02:07:53.303Z",
+    "lastSeenAt": "2026-11-26T02:07:53.303Z"
+  },
+  {
+    "id": "rakuten-ywtpymfvby1yojewmdq2mde4",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "akibaoo-r:10046018",
+    "name": "【ノムラテック NOMURATEC】ノムラテック N-1042 二重安全装置付サッシ用補助錠 ウインドロック モンター ブロンズ",
+    "brand": "ノムラテック",
+    "category": "window-lock",
+    "price": 877,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/akibaoo-r/cabinet/gi66/4909314410054.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00qr6gk.216woa30.g00qr6gk.216wpa4f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakibaoo-r%2Fhm000033104%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fakibaoo-r%2Fi%2F10046018%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00qr6gk.216woa30.g00qr6gk.216wpa4f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakibaoo-r%2Fhm000033104%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fakibaoo-r%2Fi%2F10046018%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "あきばお〜楽天市場支店",
+    "shopCode": "akibaoo-r",
+    "discoveredAt": "2026-11-26T02:07:53.303Z",
+    "lastSeenAt": "2026-11-26T02:07:53.303Z"
+  },
+  {
+    "id": "rakuten-ywtpymftywm6mtaynjkzoti",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "akibamac:10269392",
+    "name": "ELPA 【乾電池式】LEDセンサーライト(0.5W) ESL-05BT-BK ESL05BTBK 【864】",
+    "brand": "ELPA",
+    "category": "light",
+    "price": 1781,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/akibamac/cabinet/mc601/300594.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00q37ik.216wo821.g00q37ik.216wp62a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakibamac%2F4901087186792%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fakibamac%2Fi%2F10269392%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00q37ik.216wo821.g00q37ik.216wp62a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakibamac%2F4901087186792%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fakibamac%2Fi%2F10269392%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "ソフマップ デジタルコレクション",
+    "shopCode": "akibamac",
+    "discoveredAt": "2026-11-26T02:07:53.303Z",
+    "lastSeenAt": "2026-11-26T02:07:53.303Z"
   },
   {
     "id": "rakuten-dwxtyxhqyxbhbji6mtezmtcymtk",
@@ -1330,25 +1425,6 @@
     "lastSeenAt": "2026-11-25T02:59:31.139Z"
   },
   {
-    "id": "rakuten-ag9tzwrlc2hvcdoxmda2mtu4ng",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "homedeshop:10061586",
-    "name": "【送料無料】 ムサシ センサーライト 6.5W×2灯 フリーアーム式 LEDハイブリッドソーラーライト ブラック 約14.7×28.1×13.4cm S-HB250 ( ライト 電池 人感 常夜灯 フリーアーム )",
-    "brand": "ムサシ",
-    "category": "light",
-    "price": 6651,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/homedeshop/cabinet/230301/4954849532504.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00r9c4k.216wo865.g00r9c4k.216wp37f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhomedeshop%2F4954849532504%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhomedeshop%2Fi%2F10061586%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00r9c4k.216wo865.g00r9c4k.216wp37f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhomedeshop%2F4954849532504%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhomedeshop%2Fi%2F10061586%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 0,
-    "reviewCount": 0,
-    "shopName": "Goodsania 2nd store",
-    "shopCode": "homedeshop",
-    "discoveredAt": "2026-11-12T01:28:22.908Z",
-    "lastSeenAt": "2026-11-12T01:28:22.908Z"
-  },
-  {
     "id": "rakuten-a3nkzw5ratoxmdu0mtq4ng",
     "source": "discovered",
     "publicationRoute": "new",
@@ -1479,7 +1555,7 @@
     "shopName": "防犯カメラ専門店 アルコム",
     "shopCode": "aru",
     "discoveredAt": "2026-10-13T01:15:45.697Z",
-    "lastSeenAt": "2026-11-21T00:45:17.872Z"
+    "lastSeenAt": "2026-11-26T02:07:53.303Z"
   },
   {
     "id": "rakuten-bwfryw5hls06mta1otawmzq",
@@ -1517,7 +1593,7 @@
     "shopName": "CANDY HOUSE STORE",
     "shopCode": "candyhouse",
     "discoveredAt": "2026-08-22T19:30:30.378Z",
-    "lastSeenAt": "2026-11-25T02:59:31.139Z"
+    "lastSeenAt": "2026-11-26T02:07:53.303Z"
   },
   {
     "id": "rakuten-a2fnaxrvym91agfuojewmdawmdy3",
@@ -1536,7 +1612,7 @@
     "shopName": "鍵と防犯の専門店smile-security",
     "shopCode": "kagitobouhan",
     "discoveredAt": "2026-09-28T23:48:20.507Z",
-    "lastSeenAt": "2026-11-25T02:59:31.139Z"
+    "lastSeenAt": "2026-11-26T02:07:53.303Z"
   },
   {
     "id": "rakuten-a2l0y3v0lxbzojewmtmwnzm5",
@@ -1555,6 +1631,6 @@
     "shopName": "Premium Selection 楽天市場店",
     "shopCode": "kitcut-ps",
     "discoveredAt": "2026-08-19T15:48:15.690Z",
-    "lastSeenAt": "2026-11-25T02:59:31.139Z"
+    "lastSeenAt": "2026-11-26T02:07:53.303Z"
   }
 ]

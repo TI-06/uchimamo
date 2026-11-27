@@ -16,7 +16,7 @@
     "shopName": "楽天ビック(ビックカメラ×楽天)",
     "shopCode": "biccamera",
     "discoveredAt": "2026-08-19T15:48:15.690Z",
-    "lastSeenAt": "2026-11-26T02:07:53.303Z"
+    "lastSeenAt": "2026-11-27T02:07:53.693Z"
   },
   {
     "id": "rakuten-yxvjlwdpb246mtaymda4mty",
@@ -114,25 +114,6 @@
     "lastSeenAt": "2026-11-24T04:15:43.982Z"
   },
   {
-    "id": "rakuten-yxvjlwdpb246mtaymda4mtu",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "auc-gion:10200815",
-    "name": "【在庫あり】ムサシ 5W×1灯 フリーアーム式 LEDソーラーセンサーライト S-110L【KK9N0D18P】",
-    "brand": "ムサシ",
-    "category": "light",
-    "price": 4600,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/auc-gion/cabinet/shopping131/s-110l.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00qbcck.216wo9b8.g00qbcck.216wp0f7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fauc-gion%2Fs-110l%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fauc-gion%2Fi%2F10200815%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00qbcck.216wo9b8.g00qbcck.216wp0f7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fauc-gion%2Fs-110l%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fauc-gion%2Fi%2F10200815%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 4,
-    "reviewCount": 1,
-    "shopName": "ぎおん楽天市場店",
-    "shopCode": "auc-gion",
-    "discoveredAt": "2026-11-13T00:10:21.827Z",
-    "lastSeenAt": "2026-11-13T00:10:21.827Z"
-  },
-  {
     "id": "rakuten-amlzbtoxndczmja0ma",
     "source": "discovered",
     "publicationRoute": "new",
@@ -169,6 +150,82 @@
     "shopCode": "hcvalor-eshop",
     "discoveredAt": "2026-08-19T15:48:15.690Z",
     "lastSeenAt": "2026-11-18T01:33:53.708Z"
+  },
+  {
+    "id": "rakuten-dw5pdgvklxnob3awmtoxmde0oty5mq",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "united-shop01:10149691",
+    "name": "TP-Link WiFi ネットワークカメラ 屋外カメラ 300万画素 IP66防水・防塵 防犯カメラ 音声通話可能 Tapo TC65",
+    "brand": "Tapo",
+    "category": "camera",
+    "price": 7400,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/united-shop01/cabinet/12933035/35568780_1.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00urlyk.216wo55d.g00urlyk.216wp146/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Funited-shop01%2Ftopgggljgckfmobl3rh3cvkgky%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Funited-shop01%2Fi%2F10149691%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00urlyk.216wo55d.g00urlyk.216wp146/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Funited-shop01%2Ftopgggljgckfmobl3rh3cvkgky%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Funited-shop01%2Fi%2F10149691%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "ユナイテッドショップ",
+    "shopCode": "united-shop01",
+    "discoveredAt": "2026-11-27T02:07:53.693Z",
+    "lastSeenAt": "2026-11-27T02:07:53.693Z"
+  },
+  {
+    "id": "rakuten-agvsbg9kzwfyojewotiyode0",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "hellodear:10922814",
+    "name": "【送料無料】エルパ (ELPA) LEDセンサーライト2灯 約3.0m 耐水性能:IPX4(防沫形) 防犯 センサーが人や車の動きを検知して自動点灯 ESL-SS1002AC エルパ (ELPA) LEDセンサーライト2灯 約3.0m 耐水性能:IPX4(防沫形) 防犯 センサーが人や車の動きを検知して自動点",
+    "brand": "ELPA",
+    "category": "light",
+    "price": 8700,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/hellodear/cabinet/rakus142_0072/b06zym4d8800.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00ulv1k.216wo8c7.g00ulv1k.216wp0d6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhellodear%2Fb06zym4d88%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhellodear%2Fi%2F10922814%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00ulv1k.216wo8c7.g00ulv1k.216wp0d6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhellodear%2Fb06zym4d88%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhellodear%2Fi%2F10922814%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "ハローディア楽天市場店",
+    "shopCode": "hellodear",
+    "discoveredAt": "2026-11-27T02:07:53.693Z",
+    "lastSeenAt": "2026-11-27T02:07:53.693Z"
+  },
+  {
+    "id": "rakuten-yxnhaglwcm9jdxjlywnlojezode2njq0",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "asahiprocureace:13816644",
+    "name": "RITEX どこでもセンサーライトソーラー ASL-093 1個 ▼432-5048",
+    "brand": "ムサシ",
+    "category": "light",
+    "price": 4100,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/asahiprocureace/cabinet/2025_trusco_3/fd23/0018/432-5048.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00riavk.216wo027.g00riavk.216wp076/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fasahiprocureace%2F432-5048%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fasahiprocureace%2Fi%2F13816644%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00riavk.216wo027.g00riavk.216wp076/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fasahiprocureace%2F432-5048%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fasahiprocureace%2Fi%2F13816644%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "プロキュアエース",
+    "shopCode": "asahiprocureace",
+    "discoveredAt": "2026-11-27T02:07:53.693Z",
+    "lastSeenAt": "2026-11-27T02:07:53.693Z"
+  },
+  {
+    "id": "rakuten-agvsbg9kzwfyojewotqxmde2",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "hellodear:10941016",
+    "name": "【送料無料】エルパ(ELPA) ソーラー式 LEDセンサーウォールライト 屋外 壁掛け 450lm 昼光色 人感センサーライト 3モード切替 常夜灯 自動点灯 工事不要 防雨 IPX4 玄関 門扉 外壁 ESL-K412SL",
+    "brand": "ELPA",
+    "category": "light",
+    "price": 5567,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/hellodear/cabinet/rakus142_0146/b07w472pn300.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00ulv1k.216wo8c7.g00ulv1k.216wp0d6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhellodear%2Fb07w472pn3%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhellodear%2Fi%2F10941016%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00ulv1k.216wo8c7.g00ulv1k.216wp0d6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhellodear%2Fb07w472pn3%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhellodear%2Fi%2F10941016%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "ハローディア楽天市場店",
+    "shopCode": "hellodear",
+    "discoveredAt": "2026-11-27T02:07:53.693Z",
+    "lastSeenAt": "2026-11-27T02:07:53.693Z"
   },
   {
     "id": "rakuten-yxfhcme6mtawmdawnjc",
@@ -225,7 +282,7 @@
     "shopName": "あきばお〜楽天市場支店",
     "shopCode": "akibaoo-r",
     "discoveredAt": "2026-11-26T02:07:53.303Z",
-    "lastSeenAt": "2026-11-26T02:07:53.303Z"
+    "lastSeenAt": "2026-11-27T02:07:53.693Z"
   },
   {
     "id": "rakuten-ywtpymfvby1yojewmdq2mde4",
@@ -244,7 +301,7 @@
     "shopName": "あきばお〜楽天市場支店",
     "shopCode": "akibaoo-r",
     "discoveredAt": "2026-11-26T02:07:53.303Z",
-    "lastSeenAt": "2026-11-26T02:07:53.303Z"
+    "lastSeenAt": "2026-11-27T02:07:53.693Z"
   },
   {
     "id": "rakuten-ywtpymftywm6mtaynjkzoti",
@@ -1311,44 +1368,6 @@
     "lastSeenAt": "2026-11-14T22:56:02.626Z"
   },
   {
-    "id": "rakuten-agfwchltyxnhewe6mtawmtmxmde",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "happymasaya:10013101",
-    "name": "エルパ (ELPA) LEDセンサーライト2灯 約3.0m 耐水性能:IPX4(防沫形) 防犯 センサーが人や車の動きを検知して自動点灯 ESL-SS1002AC エルパ (ELPA) LEDセンサーライト2灯 約3.0m 耐水性能:IPX4(防沫形)",
-    "brand": "ELPA",
-    "category": "light",
-    "price": 8022,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/happymasaya/cabinet/g/6/e9jfaohgtt-1.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00ux67k.216woce3.g00ux67k.216wp4e4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhappymasaya%2Fgr-e9jfaohgtt%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhappymasaya%2Fi%2F10013101%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00ux67k.216woce3.g00ux67k.216wp4e4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhappymasaya%2Fgr-e9jfaohgtt%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhappymasaya%2Fi%2F10013101%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 0,
-    "reviewCount": 0,
-    "shopName": "HappyMasaya",
-    "shopCode": "happymasaya",
-    "discoveredAt": "2026-11-13T00:10:21.827Z",
-    "lastSeenAt": "2026-11-13T00:10:21.827Z"
-  },
-  {
-    "id": "rakuten-emfra2fizw5yawt1axnoaw5ib3u6mtaxmjg2",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "zakkabenrikuishinbou:10128673",
-    "name": "【送料無料】ムサシ(MUSASHI) RITEX どこでもセンサーライト 色:ホワイト、サイズ:W82xD90xH132(mm)",
-    "brand": "ムサシ",
-    "category": "light",
-    "price": 4017,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/zakkabenrikuishinbou/cabinet/rakuv158_0096/b06xwssgj100.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00uj9tk.216wofad.g00uj9tk.216wp7fe/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fzakkabenrikuishinbou%2Fb06xwssgj1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fzakkabenrikuishinbou%2Fi%2F10128673%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00uj9tk.216wofad.g00uj9tk.216wp7fe/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fzakkabenrikuishinbou%2Fb06xwssgj1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fzakkabenrikuishinbou%2Fi%2F10128673%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 0,
-    "reviewCount": 0,
-    "shopName": "雑貨便利くいしんぼう",
-    "shopCode": "zakkabenrikuishinbou",
-    "discoveredAt": "2026-11-13T00:10:21.827Z",
-    "lastSeenAt": "2026-11-13T00:10:21.827Z"
-  },
-  {
     "id": "rakuten-a3nkzw5ratoxmduzodk5mg",
     "source": "discovered",
     "publicationRoute": "new",
@@ -1482,25 +1501,6 @@
     "lastSeenAt": "2026-11-21T23:45:13.229Z"
   },
   {
-    "id": "rakuten-yxnhaglwcm9jdxjlywnloje1ntq1mzi2",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "asahiprocureace:15545326",
-    "name": "ノムラテック サッシ用簡易補助錠 お知らせ窓付き ワンタッチロック小1P ブラック N-1166 1パック ▼718-6358",
-    "brand": "ノムラテック",
-    "category": "window-lock",
-    "price": 629,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/asahiprocureace/cabinet/2026_trusco/fd19/0004/718-6358.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00riavk.216wo027.g00riavk.216wp076/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fasahiprocureace%2F718-6358%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fasahiprocureace%2Fi%2F15545326%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00riavk.216wo027.g00riavk.216wp076/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fasahiprocureace%2F718-6358%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fasahiprocureace%2Fi%2F15545326%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 0,
-    "reviewCount": 0,
-    "shopName": "プロキュアエース",
-    "shopCode": "asahiprocureace",
-    "discoveredAt": "2026-11-06T00:06:47.141Z",
-    "lastSeenAt": "2026-11-13T00:10:21.827Z"
-  },
-  {
     "id": "rakuten-y29zbwv0cxvlojewmdewmdc5",
     "source": "discovered",
     "publicationRoute": "new",
@@ -1593,7 +1593,7 @@
     "shopName": "CANDY HOUSE STORE",
     "shopCode": "candyhouse",
     "discoveredAt": "2026-08-22T19:30:30.378Z",
-    "lastSeenAt": "2026-11-26T02:07:53.303Z"
+    "lastSeenAt": "2026-11-27T02:07:53.693Z"
   },
   {
     "id": "rakuten-a2fnaxrvym91agfuojewmdawmdy3",
@@ -1612,7 +1612,7 @@
     "shopName": "鍵と防犯の専門店smile-security",
     "shopCode": "kagitobouhan",
     "discoveredAt": "2026-09-28T23:48:20.507Z",
-    "lastSeenAt": "2026-11-26T02:07:53.303Z"
+    "lastSeenAt": "2026-11-27T02:07:53.693Z"
   },
   {
     "id": "rakuten-a2l0y3v0lxbzojewmtmwnzm5",
@@ -1631,6 +1631,6 @@
     "shopName": "Premium Selection 楽天市場店",
     "shopCode": "kitcut-ps",
     "discoveredAt": "2026-08-19T15:48:15.690Z",
-    "lastSeenAt": "2026-11-26T02:07:53.303Z"
+    "lastSeenAt": "2026-11-27T02:07:53.693Z"
   }
 ]

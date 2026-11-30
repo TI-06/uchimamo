@@ -1,14 +1,14 @@
 {
-  "checkedAt": "2026-11-29T00:29:22.457Z",
+  "checkedAt": "2026-11-30T01:15:25.144Z",
   "successfulQueries": 22,
   "failedQueries": 0,
-  "incomingCandidates": 471,
-  "totalCandidates": 8418,
+  "incomingCandidates": 492,
+  "totalCandidates": 8497,
   "publishedProducts": 89,
-  "publishedNew": 86,
-  "publishedPopular": 3,
-  "candidateOnly": 1511,
-  "rejected": 3303,
-  "curatedDuplicates": 177,
+  "publishedNew": 85,
+  "publishedPopular": 4,
+  "candidateOnly": 1503,
+  "rejected": 3332,
+  "curatedDuplicates": 179,
   "discoveredDuplicates": 19
 }

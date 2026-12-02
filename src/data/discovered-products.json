@@ -152,23 +152,42 @@
     "lastSeenAt": "2026-11-21T23:45:13.229Z"
   },
   {
-    "id": "rakuten-agn2ywxvci1lc2hvcdoxmdezmdg4ng",
+    "id": "rakuten-cmntzhnloje2njkxmzgw",
     "source": "discovered",
     "publicationRoute": "new",
-    "itemCode": "hcvalor-eshop:10130886",
-    "name": "朝日電器 ワイヤレスチャイムドア開閉センサーセット EWS−S5034",
+    "itemCode": "rcmdse:16691380",
+    "name": "ELPA LEDセンサー付ライト PML255 環境改善用品 防災・防犯用品 防犯用センサーライト(代引不可)",
     "brand": "ELPA",
-    "category": "sensor",
-    "price": 4566,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/hcvalor-eshop/cabinet/1341/27991-27654-29971/002/4901087213979-01.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00t6oak.216wo50f.g00t6oak.216wp8b8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhcvalor-eshop%2Fvh-4901087213979%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhcvalor-eshop%2Fi%2F10130886%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00t6oak.216wo50f.g00t6oak.216wp8b8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhcvalor-eshop%2Fvh-4901087213979%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhcvalor-eshop%2Fi%2F10130886%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 4,
-    "reviewCount": 1,
-    "shopName": "ホームセンターバロー 楽天市場店",
-    "shopCode": "hcvalor-eshop",
-    "discoveredAt": "2026-08-19T15:48:15.690Z",
-    "lastSeenAt": "2026-11-18T01:33:53.708Z"
+    "category": "light",
+    "price": 2739,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/rcmdse/cabinet/4t156/4t-8189924.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00ramck.216wob02.g00ramck.216wpc72/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frcmdse%2F4t-8189924%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Frcmdse%2Fi%2F16691380%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00ramck.216wob02.g00ramck.216wpc72/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frcmdse%2F4t-8189924%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Frcmdse%2Fi%2F16691380%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "リコメン堂生活館",
+    "shopCode": "rcmdse",
+    "discoveredAt": "2026-12-02T15:33:38.544Z",
+    "lastSeenAt": "2026-12-02T15:33:38.544Z"
+  },
+  {
+    "id": "rakuten-chjvlxrhcm86mtawmdkyodi",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "pro-taro:10009282",
+    "name": "RITEX 5W×2灯LEDセンサーライト LED-AC206",
+    "brand": "ムサシ",
+    "category": "light",
+    "price": 5237,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/pro-taro/cabinet/goods/4548/main23-1/tru4118419.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00uwdfk.216wo302.g00uwdfk.216wp81b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpro-taro%2Ftru4118419%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpro-taro%2Fi%2F10009282%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00uwdfk.216wo302.g00uwdfk.216wp81b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpro-taro%2Ftru4118419%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpro-taro%2Fi%2F10009282%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "ものづくり本舗 楽天市場店",
+    "shopCode": "pro-taro",
+    "discoveredAt": "2026-12-02T15:33:38.544Z",
+    "lastSeenAt": "2026-12-02T15:33:38.544Z"
   },
   {
     "id": "rakuten-bxlwaxrhojewmda5mzu3",
@@ -262,6 +281,25 @@
     "reviewCount": 0,
     "shopName": "windaruma",
     "shopCode": "windaruma",
+    "discoveredAt": "2026-11-29T00:29:22.457Z",
+    "lastSeenAt": "2026-11-29T00:29:22.457Z"
+  },
+  {
+    "id": "rakuten-zwnwcmltztuwmdoxmde4mtexnw",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "ecprime500:10181117",
+    "name": "エルパ(ELPA) ワイヤレスチャイムドア開閉センサーセット 介護 オフィス 店舗 無線 配線不要 防犯 開閉検知 防犯転用 EWS-S5034",
+    "brand": "ELPA",
+    "category": "sensor",
+    "price": 5899,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/ecprime500/cabinet/13798659/2026101501/20261015020812_187_1.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00un0vk.216wo83d.g00un0vk.216wp85f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fecprime500%2F20261015020812_187_2f30%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fecprime500%2Fi%2F10181117%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00un0vk.216wo83d.g00un0vk.216wp85f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fecprime500%2F20261015020812_187_2f30%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fecprime500%2Fi%2F10181117%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "ECプライム",
+    "shopCode": "ecprime500",
     "discoveredAt": "2026-11-29T00:29:22.457Z",
     "lastSeenAt": "2026-11-29T00:29:22.457Z"
   },
@@ -1387,44 +1425,6 @@
     "lastSeenAt": "2026-11-25T02:59:31.139Z"
   },
   {
-    "id": "rakuten-dw5pdgvklxnob3awmtoxmdg1nte5mg",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "united-shop01:10855192",
-    "name": "エルパ(ELPA) ワイヤレスチャイム センサーセット 人感センサー 工事不要 介護 徘徊検知 防犯 来客通知 ドア 玄関 チャイム 無線 最大120m EWS-S5033",
-    "brand": "ELPA",
-    "category": "sensor",
-    "price": 7430,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/united-shop01/cabinet/hiratoolpic/systempic139/b079mgh8cy-00.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00urlyk.216wo55d.g00urlyk.216wp146/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Funited-shop01%2Fun079mgh8cy%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Funited-shop01%2Fi%2F10855192%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00urlyk.216wo55d.g00urlyk.216wp146/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Funited-shop01%2Fun079mgh8cy%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Funited-shop01%2Fi%2F10855192%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 0,
-    "reviewCount": 0,
-    "shopName": "ユナイテッドショップ",
-    "shopCode": "united-shop01",
-    "discoveredAt": "2026-11-18T01:33:53.708Z",
-    "lastSeenAt": "2026-11-18T01:33:53.708Z"
-  },
-  {
-    "id": "rakuten-dhv6dwtpewe6mtgznze0otq",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "tuzukiya:18371494",
-    "name": "ムサシ 11W2灯フリーアーム式LEDセンサーライト LED-AC2022 1点",
-    "brand": "ムサシ",
-    "category": "light",
-    "price": 6017,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/tuzukiya/cabinet/0/0/8271/m17-0354.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00powok.216wo11f.g00powok.216wpe33/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftuzukiya%2Fm17-0354%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftuzukiya%2Fi%2F18371494%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00powok.216wo11f.g00powok.216wpe33/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftuzukiya%2Fm17-0354%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftuzukiya%2Fi%2F18371494%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 0,
-    "reviewCount": 0,
-    "shopName": "DIY FACTORY ONLINE SHOP",
-    "shopCode": "tuzukiya",
-    "discoveredAt": "2026-11-18T01:33:53.708Z",
-    "lastSeenAt": "2026-11-18T01:33:53.708Z"
-  },
-  {
     "id": "rakuten-a3nkzw5ratoxmduzodk5mg",
     "source": "discovered",
     "publicationRoute": "new",
@@ -1574,7 +1574,7 @@
     "shopName": "PRIME BOX 楽天市場店",
     "shopCode": "cosmetque",
     "discoveredAt": "2026-10-21T22:16:37.835Z",
-    "lastSeenAt": "2026-11-29T00:29:22.457Z"
+    "lastSeenAt": "2026-12-02T15:33:38.544Z"
   },
   {
     "id": "rakuten-y29zbwv0cxvlojewmda5mzy1",
@@ -1593,7 +1593,7 @@
     "shopName": "PRIME BOX 楽天市場店",
     "shopCode": "cosmetque",
     "discoveredAt": "2026-10-21T22:16:37.835Z",
-    "lastSeenAt": "2026-11-29T00:29:22.457Z"
+    "lastSeenAt": "2026-12-02T15:33:38.544Z"
   },
   {
     "id": "rakuten-yxj1ojewmdewmjc5",
@@ -1650,7 +1650,7 @@
     "shopName": "CANDY HOUSE STORE",
     "shopCode": "candyhouse",
     "discoveredAt": "2026-08-22T19:30:30.378Z",
-    "lastSeenAt": "2026-12-01T08:55:13.332Z"
+    "lastSeenAt": "2026-12-02T15:33:38.544Z"
   },
   {
     "id": "rakuten-a2fnaxrvym91agfuojewmdawmdy3",
@@ -1669,7 +1669,7 @@
     "shopName": "鍵と防犯の専門店smile-security",
     "shopCode": "kagitobouhan",
     "discoveredAt": "2026-09-28T23:48:20.507Z",
-    "lastSeenAt": "2026-12-01T08:55:13.332Z"
+    "lastSeenAt": "2026-12-02T15:33:38.544Z"
   },
   {
     "id": "rakuten-zgrzag9wojewmdawmtqx",
@@ -1707,6 +1707,6 @@
     "shopName": "Premium Selection 楽天市場店",
     "shopCode": "kitcut-ps",
     "discoveredAt": "2026-08-19T15:48:15.690Z",
-    "lastSeenAt": "2026-12-01T08:55:13.332Z"
+    "lastSeenAt": "2026-12-02T15:33:38.544Z"
   }
 ]

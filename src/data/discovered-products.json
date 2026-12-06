@@ -16,7 +16,7 @@
     "shopName": "楽天ビック(ビックカメラ×楽天)",
     "shopCode": "biccamera",
     "discoveredAt": "2026-08-19T15:48:15.690Z",
-    "lastSeenAt": "2026-12-05T01:42:53.596Z"
+    "lastSeenAt": "2026-12-06T00:54:15.280Z"
   },
   {
     "id": "rakuten-zgrzag9wojewmdawmduy",
@@ -114,23 +114,23 @@
     "lastSeenAt": "2026-11-24T04:15:43.982Z"
   },
   {
-    "id": "rakuten-amlzbtoxndczmja0ma",
+    "id": "rakuten-zmfyc29uojewmda4nzgz",
     "source": "discovered",
     "publicationRoute": "new",
-    "itemCode": "jism:14732040",
-    "name": "ムサシ ソーラー式 LEDセンサーライト(3.5W×2灯) S-200L musashi [S200L]",
-    "brand": "ムサシ",
+    "itemCode": "farson:10008783",
+    "name": "朝日電器 センサーライト LED 屋外 エルパ ELPA ESL-ST1201AC LEDセンサーライト 明るい コンセント 屋外用 防犯ライト 防水 自動点灯 1灯 コンセント式 ライト 夜間 点灯 照明 照明器具 ランプ 玄関 防雨 AC セキュリティ セキュリティ用 シンプル ガレージ 防犯グッズ",
+    "brand": "ELPA",
     "category": "light",
     "price": 6980,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0055/4954849540486.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00pukwk.216wo811.g00pukwk.216wp462/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4954849540486-21-54358-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14732040%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00pukwk.216wo811.g00pukwk.216wp462/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4954849540486-21-54358-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14732040%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 4,
-    "reviewCount": 1,
-    "shopName": "Joshin web 家電とPCの大型専門店",
-    "shopCode": "jism",
-    "discoveredAt": "2026-11-07T22:39:50.479Z",
-    "lastSeenAt": "2026-11-21T23:45:13.229Z"
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/farson/cabinet/10310220/12337948/4901087216604_01.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00sa73k.216wo592.g00sa73k.216wpfda/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffarson%2Fet004370%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ffarson%2Fi%2F10008783%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00sa73k.216wo592.g00sa73k.216wpfda/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffarson%2Fet004370%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ffarson%2Fi%2F10008783%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "etcetera",
+    "shopCode": "farson",
+    "discoveredAt": "2026-12-06T00:54:15.280Z",
+    "lastSeenAt": "2026-12-06T00:54:15.280Z"
   },
   {
     "id": "rakuten-c2hhzgr5ojewnde2ndcw",
@@ -149,7 +149,7 @@
     "shopName": "ギフトのお店 シャディ 楽天市場店",
     "shopCode": "shaddy",
     "discoveredAt": "2026-12-05T01:42:53.596Z",
-    "lastSeenAt": "2026-12-05T01:42:53.596Z"
+    "lastSeenAt": "2026-12-06T00:54:15.280Z"
   },
   {
     "id": "rakuten-zc1zag9wmw9uztoxmdi0mzi1mg",
@@ -1273,25 +1273,6 @@
     "lastSeenAt": "2026-11-23T00:12:23.569Z"
   },
   {
-    "id": "rakuten-amlzbtoxndm1mzkzna",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "jism:14353934",
-    "name": "ELPA ソーラー式 LEDセンサーライト ESL-151SL ELPA [ESL151SL]",
-    "brand": "ELPA",
-    "category": "light",
-    "price": 3980,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/1685/4901087221271.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00pukwk.216wo811.g00pukwk.216wp462/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4901087221271-21-54358-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14353934%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00pukwk.216wo811.g00pukwk.216wp462/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4901087221271-21-54358-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14353934%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 0,
-    "reviewCount": 0,
-    "shopName": "Joshin web 家電とPCの大型専門店",
-    "shopCode": "jism",
-    "discoveredAt": "2026-11-21T23:45:13.229Z",
-    "lastSeenAt": "2026-11-21T23:45:13.229Z"
-  },
-  {
     "id": "rakuten-dwxtyxhqyxbhbji6mtezmtcymzy",
     "source": "discovered",
     "publicationRoute": "new",
@@ -1425,25 +1406,6 @@
     "lastSeenAt": "2026-11-25T02:59:31.139Z"
   },
   {
-    "id": "rakuten-amlzbtoxndm1mjg0mq",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "jism:14352841",
-    "name": "ムサシ AC式 LEDセンサーライト(14W×2灯) LED-AC2028 musahi RITEX [LEDAC2028]",
-    "brand": "ムサシ",
-    "category": "light",
-    "price": 9878,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/1331/4954849532283.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00pukwk.216wo811.g00pukwk.216wp462/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4954849532283-21-54357-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14352841%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00pukwk.216wo811.g00pukwk.216wp462/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4954849532283-21-54357-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14352841%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 0,
-    "reviewCount": 0,
-    "shopName": "Joshin web 家電とPCの大型専門店",
-    "shopCode": "jism",
-    "discoveredAt": "2026-11-07T22:39:50.479Z",
-    "lastSeenAt": "2026-11-21T23:45:13.229Z"
-  },
-  {
     "id": "rakuten-y29zbwv0cxvlojewmdewmdc5",
     "source": "discovered",
     "publicationRoute": "new",
@@ -1517,7 +1479,7 @@
     "shopName": "CANDY HOUSE STORE",
     "shopCode": "candyhouse",
     "discoveredAt": "2026-08-22T19:30:30.378Z",
-    "lastSeenAt": "2026-12-05T01:42:53.596Z"
+    "lastSeenAt": "2026-12-06T00:54:15.280Z"
   },
   {
     "id": "rakuten-a2fnaxrvym91agfuojewmdawmdy3",
@@ -1536,7 +1498,7 @@
     "shopName": "鍵と防犯の専門店smile-security",
     "shopCode": "kagitobouhan",
     "discoveredAt": "2026-09-28T23:48:20.507Z",
-    "lastSeenAt": "2026-12-05T01:42:53.596Z"
+    "lastSeenAt": "2026-12-06T00:54:15.280Z"
   },
   {
     "id": "rakuten-zwjlc3q6mti2odc5nza",
@@ -1612,6 +1574,6 @@
     "shopName": "Premium Selection 楽天市場店",
     "shopCode": "kitcut-ps",
     "discoveredAt": "2026-08-19T15:48:15.690Z",
-    "lastSeenAt": "2026-12-05T01:42:53.596Z"
+    "lastSeenAt": "2026-12-06T00:54:15.280Z"
   }
 ]

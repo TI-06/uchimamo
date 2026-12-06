@@ -1,12 +1,17 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-05T01:05:18.838Z",
+  "checkedAt": "2026-12-06T00:16:59.514Z",
   "endpointVersion": "2026-07-01",
   "enabledCount": 30,
-  "successCount": 26,
-  "skippedCount": 4,
+  "successCount": 25,
+  "skippedCount": 5,
   "failureCount": 0,
   "needsReview": [
+    {
+      "productId": "tapo-outdoor-battery-camera",
+      "reason": "fixed-item-not-found",
+      "expectedItemCode": "tplinkdirect:10001237"
+    },
     {
       "productId": "outdoor-lte-camera",
       "reason": "fixed-item-not-found",
@@ -38,12 +43,19 @@
     }
   ],
   "skipped": [
+    "tapo-outdoor-battery-camera",
     "outdoor-lte-camera",
     "aqara-smart-lock-u200",
     "aqara-door-window-p2",
     "aqara-presence-fp2"
   ],
   "skippedCandidates": [
+    {
+      "productId": "tapo-outdoor-battery-camera",
+      "keyword": "Tapo 防犯カメラ 屋外 バッテリー ソーラー",
+      "expectedItemCode": "tplinkdirect:10001237",
+      "candidates": []
+    },
     {
       "productId": "outdoor-lte-camera",
       "keyword": "ANRAN 防犯カメラ 4G LTE ソーラー",

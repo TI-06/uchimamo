@@ -1,17 +1,12 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-17T00:21:35.522Z",
+  "checkedAt": "2026-12-17T22:16:10.377Z",
   "endpointVersion": "2026-07-01",
   "enabledCount": 30,
-  "successCount": 25,
-  "skippedCount": 5,
+  "successCount": 26,
+  "skippedCount": 4,
   "failureCount": 0,
   "needsReview": [
-    {
-      "productId": "switchbot-lock-ultra",
-      "reason": "fixed-item-not-found",
-      "expectedItemCode": "switchbot:10000315"
-    },
     {
       "productId": "outdoor-lte-camera",
       "reason": "fixed-item-not-found",
@@ -43,19 +38,12 @@
     }
   ],
   "skipped": [
-    "switchbot-lock-ultra",
     "outdoor-lte-camera",
     "aqara-smart-lock-u200",
     "aqara-door-window-p2",
     "aqara-presence-fp2"
   ],
   "skippedCandidates": [
-    {
-      "productId": "switchbot-lock-ultra",
-      "keyword": "SwitchBot ロックUltra 顔認証パッドPro",
-      "expectedItemCode": "switchbot:10000315",
-      "candidates": []
-    },
     {
       "productId": "outdoor-lte-camera",
       "keyword": "ANRAN 防犯カメラ 4G LTE ソーラー",

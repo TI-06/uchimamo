@@ -35,7 +35,7 @@
     "shopName": "楽天ビック(ビックカメラ×楽天)",
     "shopCode": "biccamera",
     "discoveredAt": "2026-08-19T15:48:15.690Z",
-    "lastSeenAt": "2026-12-23T23:42:13.721Z"
+    "lastSeenAt": "2026-12-24T23:25:27.869Z"
   },
   {
     "id": "rakuten-cmlzzxj1bjoxmdawnjm0nq",
@@ -55,6 +55,25 @@
     "shopCode": "riserun",
     "discoveredAt": "2026-12-17T00:52:58.388Z",
     "lastSeenAt": "2026-12-17T00:52:58.388Z"
+  },
+  {
+    "id": "rakuten-dhv6dwtpewe6mti5ntuwndq",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "tuzukiya:12955044",
+    "name": "ライテックス 7.5W 2灯 LEDセンサーライト LED-AC315 1台",
+    "brand": "ムサシ",
+    "category": "light",
+    "price": 5068,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/tuzukiya/cabinet/0/0/6023/m17-0325.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00powok.216wo11f.g00powok.216wpe33/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftuzukiya%2Fm17-0325%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftuzukiya%2Fi%2F12955044%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00powok.216wo11f.g00powok.216wpe33/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftuzukiya%2Fm17-0325%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftuzukiya%2Fi%2F12955044%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 4.33,
+    "reviewCount": 3,
+    "shopName": "DIY FACTORY ONLINE SHOP",
+    "shopCode": "tuzukiya",
+    "discoveredAt": "2026-12-24T23:25:27.869Z",
+    "lastSeenAt": "2026-12-24T23:25:27.869Z"
   },
   {
     "id": "rakuten-cmlzzxj1bjoxmdawota5ng",
@@ -93,6 +112,82 @@
     "shopCode": "ddshop",
     "discoveredAt": "2026-12-15T14:37:46.160Z",
     "lastSeenAt": "2026-12-15T14:37:46.160Z"
+  },
+  {
+    "id": "rakuten-yxnhaglwcm9jdxjlywnlojeymzk3mdm4",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "asahiprocureace:12397038",
+    "name": "RITEX 12W3灯 フリーアーム式 LEDセンサーライト リモコン付 LED-AC3045 1台 ▼251-4032",
+    "brand": "ムサシ",
+    "category": "light",
+    "price": 13723,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/asahiprocureace/cabinet/2025_trusco_3/fd29/0013/251-4032.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00riavk.216wo027.g00riavk.216wp076/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fasahiprocureace%2F251-4032%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fasahiprocureace%2Fi%2F12397038%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00riavk.216wo027.g00riavk.216wp076/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fasahiprocureace%2F251-4032%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fasahiprocureace%2Fi%2F12397038%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "プロキュアエース",
+    "shopCode": "asahiprocureace",
+    "discoveredAt": "2026-12-24T23:25:27.869Z",
+    "lastSeenAt": "2026-12-24T23:25:27.869Z"
+  },
+  {
+    "id": "rakuten-yxnhaglwcm9jdxjlywnlojeynda0mtg5",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "asahiprocureace:12404189",
+    "name": "RITEX 5W2灯 フリーアーム式 LEDソーラーセンサーライト S-220L 1台 ▼251-4036",
+    "brand": "ムサシ",
+    "category": "light",
+    "price": 8784,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/asahiprocureace/cabinet/2025_trusco_3/fd34/0019/251-4036.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00riavk.216wo027.g00riavk.216wp076/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fasahiprocureace%2F251-4036%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fasahiprocureace%2Fi%2F12404189%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00riavk.216wo027.g00riavk.216wp076/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fasahiprocureace%2F251-4036%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fasahiprocureace%2Fi%2F12404189%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "プロキュアエース",
+    "shopCode": "asahiprocureace",
+    "discoveredAt": "2026-12-24T23:25:27.869Z",
+    "lastSeenAt": "2026-12-24T23:25:27.869Z"
+  },
+  {
+    "id": "rakuten-yxnhaglwcm9jdxjlywnlojeymzk3mdmz",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "asahiprocureace:12397033",
+    "name": "RITEX 12W2灯 フリーアーム式 LEDセンサーライト リモコン付 LED-AC2030 1台 ▼251-4031",
+    "brand": "ムサシ",
+    "category": "light",
+    "price": 12088,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/asahiprocureace/cabinet/2025_trusco_3/fd29/0013/251-4031.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00riavk.216wo027.g00riavk.216wp076/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fasahiprocureace%2F251-4031%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fasahiprocureace%2Fi%2F12397033%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00riavk.216wo027.g00riavk.216wp076/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fasahiprocureace%2F251-4031%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fasahiprocureace%2Fi%2F12397033%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "プロキュアエース",
+    "shopCode": "asahiprocureace",
+    "discoveredAt": "2026-12-24T23:25:27.869Z",
+    "lastSeenAt": "2026-12-24T23:25:27.869Z"
+  },
+  {
+    "id": "rakuten-cglja21hcnu6mtawodgwntm",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "pickmaru:10088053",
+    "name": "RITEX 5W×2灯LEDセンサーライト LED-AC206",
+    "brand": "ムサシ",
+    "category": "light",
+    "price": 6342,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/pickmaru/cabinet/trusco_item_image/trusco_main/trm_43/h-t-411-8419_main.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00ur31k.216wof44.g00ur31k.216wp59d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpickmaru%2Fh-t-411-8419%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpickmaru%2Fi%2F10088053%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00ur31k.216wof44.g00ur31k.216wp59d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpickmaru%2Fh-t-411-8419%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpickmaru%2Fi%2F10088053%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "ぴくまる",
+    "shopCode": "pickmaru",
+    "discoveredAt": "2026-12-24T23:25:27.869Z",
+    "lastSeenAt": "2026-12-24T23:25:27.869Z"
   },
   {
     "id": "rakuten-cmfjay1ryw46mtaxmjiynjm",
@@ -1042,7 +1137,7 @@
     "shopName": "hanamaru01楽天市場店",
     "shopCode": "hanamaru-shouten",
     "discoveredAt": "2026-12-13T07:56:41.916Z",
-    "lastSeenAt": "2026-12-17T22:44:24.516Z"
+    "lastSeenAt": "2026-12-24T23:25:27.869Z"
   },
   {
     "id": "rakuten-a2ltdxjhewe6mtazodcznjm",
@@ -1273,82 +1368,6 @@
     "lastSeenAt": "2026-12-18T22:41:49.862Z"
   },
   {
-    "id": "rakuten-cglwcgktc3rvcmu6mta4otgymtq",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "pippi-store:10898214",
-    "name": "パナソニック スマ@ホーム 人感センサー KX-HJS200-W",
-    "brand": "Panasonic",
-    "category": "sensor",
-    "price": 17150,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/pippi-store/cabinet/systempic101/b014gsclzs-00.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00u86dk.216wo995.g00u86dk.216wp8da/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpippi-store%2Fpi014gsclzs%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpippi-store%2Fi%2F10898214%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00u86dk.216wo995.g00u86dk.216wp8da/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpippi-store%2Fpi014gsclzs%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpippi-store%2Fi%2F10898214%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 0,
-    "reviewCount": 0,
-    "shopName": "ぴっぴストア 楽天市場店",
-    "shopCode": "pippi-store",
-    "discoveredAt": "2026-12-10T08:12:34.426Z",
-    "lastSeenAt": "2026-12-10T08:12:34.426Z"
-  },
-  {
-    "id": "rakuten-dgtvbmxpbmu6mta0njywnda",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "tkonline:10466040",
-    "name": "IRIS ( アイリスオーヤマ ) 522496 AC式LED防犯センサーライト ( LSL-ACSN-600 )",
-    "brand": "アイリスオーヤマ",
-    "category": "light",
-    "price": 6194,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/tkonline/cabinet/trusco/main/204/2071599.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tx6gk.216woefc.g00tx6gk.216wp40b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftkonline%2F2071599%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftkonline%2Fi%2F10466040%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tx6gk.216woefc.g00tx6gk.216wp40b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftkonline%2F2071599%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftkonline%2Fi%2F10466040%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 0,
-    "reviewCount": 0,
-    "shopName": "トキワONLINE",
-    "shopCode": "tkonline",
-    "discoveredAt": "2026-12-10T08:12:34.426Z",
-    "lastSeenAt": "2026-12-10T08:12:34.426Z"
-  },
-  {
-    "id": "rakuten-b3jhbmdldg9vbdoxmzi3nza4mg",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "orangetool:13277082",
-    "name": "【SALE価格】IRIS ( アイリスオーヤマ ) 522503 ソーラー式LED防犯センサーライト ( LSL-SBSN-400 )",
-    "brand": "アイリスオーヤマ",
-    "category": "light",
-    "price": 7932,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/orangetool/cabinet/trusco/main2/141/2071603.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00t21rk.216wo817.g00t21rk.216wp474/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Forangetool%2F2071603%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Forangetool%2Fi%2F13277082%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00t21rk.216wo817.g00t21rk.216wp474/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Forangetool%2F2071603%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Forangetool%2Fi%2F13277082%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 0,
-    "reviewCount": 0,
-    "shopName": "Orange Tool Tokiwa",
-    "shopCode": "orangetool",
-    "discoveredAt": "2026-12-10T08:12:34.426Z",
-    "lastSeenAt": "2026-12-10T08:12:34.426Z"
-  },
-  {
-    "id": "rakuten-b3jhbmdldg9vbdoxmzuwmjg2oq",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "orangetool:13502869",
-    "name": "ELPA LEDセンサーライト 2灯 ( ESL-SS1002AC )",
-    "brand": "ELPA",
-    "category": "light",
-    "price": 12279,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/orangetool/cabinet/trusco/main2/306/2024560.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00t21rk.216wo817.g00t21rk.216wp474/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Forangetool%2F2024560%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Forangetool%2Fi%2F13502869%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00t21rk.216wo817.g00t21rk.216wp474/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Forangetool%2F2024560%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Forangetool%2Fi%2F13502869%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 0,
-    "reviewCount": 0,
-    "shopName": "Orange Tool Tokiwa",
-    "shopCode": "orangetool",
-    "discoveredAt": "2026-12-10T08:12:34.426Z",
-    "lastSeenAt": "2026-12-10T08:12:34.426Z"
-  },
-  {
     "id": "rakuten-m3jkc2hvcdoxmtm3mdkxmg",
     "source": "discovered",
     "publicationRoute": "new",
@@ -1479,7 +1498,7 @@
     "shopName": "CANDY HOUSE STORE",
     "shopCode": "candyhouse",
     "discoveredAt": "2026-08-22T19:30:30.378Z",
-    "lastSeenAt": "2026-12-23T23:42:13.721Z"
+    "lastSeenAt": "2026-12-24T23:25:27.869Z"
   },
   {
     "id": "rakuten-a2fnaxrvym91agfuojewmdawmdy3",
@@ -1498,7 +1517,7 @@
     "shopName": "鍵と防犯の専門店smile-security",
     "shopCode": "kagitobouhan",
     "discoveredAt": "2026-09-28T23:48:20.507Z",
-    "lastSeenAt": "2026-12-23T23:42:13.721Z"
+    "lastSeenAt": "2026-12-24T23:25:27.869Z"
   },
   {
     "id": "rakuten-cmlzzxj1bjoxmdawntq4mw",
@@ -1536,7 +1555,7 @@
     "shopName": "Premium Selection 楽天市場店",
     "shopCode": "kitcut-ps",
     "discoveredAt": "2026-08-19T15:48:15.690Z",
-    "lastSeenAt": "2026-12-23T23:42:13.721Z"
+    "lastSeenAt": "2026-12-24T23:25:27.869Z"
   },
   {
     "id": "rakuten-awlrywtha3vzdg9yztoxmdawmta5nq",

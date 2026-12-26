@@ -35,7 +35,7 @@
     "shopName": "楽天ビック(ビックカメラ×楽天)",
     "shopCode": "biccamera",
     "discoveredAt": "2026-08-19T15:48:15.690Z",
-    "lastSeenAt": "2026-12-25T23:23:41.334Z"
+    "lastSeenAt": "2026-12-26T22:43:41.223Z"
   },
   {
     "id": "rakuten-cmlzzxj1bjoxmdawnjm0nq",
@@ -64,7 +64,7 @@
     "name": "ライテックス 7.5W 2灯 LEDセンサーライト LED-AC315 1台",
     "brand": "ムサシ",
     "category": "light",
-    "price": 5068,
+    "price": 5064,
     "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/tuzukiya/cabinet/0/0/6023/m17-0325.jpg?_ex=128x128",
     "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00powok.216wo11f.g00powok.216wpe33/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftuzukiya%2Fm17-0325%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftuzukiya%2Fi%2F12955044%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
     "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00powok.216wo11f.g00powok.216wpe33/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftuzukiya%2Fm17-0325%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftuzukiya%2Fi%2F12955044%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
@@ -73,7 +73,7 @@
     "shopName": "DIY FACTORY ONLINE SHOP",
     "shopCode": "tuzukiya",
     "discoveredAt": "2026-12-24T23:25:27.869Z",
-    "lastSeenAt": "2026-12-25T23:23:41.334Z"
+    "lastSeenAt": "2026-12-26T22:43:41.223Z"
   },
   {
     "id": "rakuten-cmlzzxj1bjoxmdawota5ng",
@@ -112,6 +112,82 @@
     "shopCode": "ddshop",
     "discoveredAt": "2026-12-15T14:37:46.160Z",
     "lastSeenAt": "2026-12-15T14:37:46.160Z"
+  },
+  {
+    "id": "rakuten-bg92zwxvbmvzdgfyojewmdqwotu1",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "lovelonestar:10040955",
+    "name": "Tapo(タポ) 防犯カメラ ペットカメラ 屋外・屋内対応 2K 300万画素 デュアルレンズ パンチルト360° 広角125° AI検知 フルカラー夜間撮影 IP65 防水防塵 双方向通話 Alexa/Google Assistant対応 TP-Link Tapo C246D/A",
+    "brand": "Tapo",
+    "category": "camera",
+    "price": 17495,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/lovelonestar/cabinet/r_1585303599/20260607180221_119_1.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tmhbk.216wo1c6.g00tmhbk.216wpe19/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flovelonestar%2F20260607180221_119%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flovelonestar%2Fi%2F10040955%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tmhbk.216wo1c6.g00tmhbk.216wpe19/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flovelonestar%2F20260607180221_119%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flovelonestar%2Fi%2F10040955%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "Love Lone Star",
+    "shopCode": "lovelonestar",
+    "discoveredAt": "2026-12-26T22:43:41.223Z",
+    "lastSeenAt": "2026-12-26T22:43:41.223Z"
+  },
+  {
+    "id": "rakuten-bg92zwxvbmvzdgfyojewmdqwotu5",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "lovelonestar:10040959",
+    "name": "Tapo(タポ) 防犯カメラ 屋外 有線LAN対応 24時間監視 デュアルレンズ(2方向同時撮影)2K 300万画素 パンチルト360° 広角165° AI検知 フルカラー夜間撮影 IP66 防水防塵 双方向通話 TP-Link Tapo C545D",
+    "brand": "Tapo",
+    "category": "camera",
+    "price": 14732,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/lovelonestar/cabinet/r_1585303599/20260607180251_119_1.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tmhbk.216wo1c6.g00tmhbk.216wpe19/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flovelonestar%2F20260607180251_119%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flovelonestar%2Fi%2F10040959%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tmhbk.216wo1c6.g00tmhbk.216wpe19/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flovelonestar%2F20260607180251_119%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flovelonestar%2Fi%2F10040959%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "Love Lone Star",
+    "shopCode": "lovelonestar",
+    "discoveredAt": "2026-12-26T22:43:41.223Z",
+    "lastSeenAt": "2026-12-26T22:43:41.223Z"
+  },
+  {
+    "id": "rakuten-agfwchlsawzlc3r5bgvzag9wojewmtqymtgw",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "happylifestyleshop:10142180",
+    "name": "エルパ(ELPA) ワイヤレスチャイムドア開閉センサーセット 介護 オフィス 店舗 無線 配線不要 防犯 開閉検知 防犯転用 EWS-S5034",
+    "brand": "ELPA",
+    "category": "sensor",
+    "price": 4885,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/happylifestyleshop/cabinet/amayahoo/13881164/1185-070255.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00t5ukk.216wo013.g00t5ukk.216wpc78/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhappylifestyleshop%2F1185-070255%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhappylifestyleshop%2Fi%2F10142180%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00t5ukk.216wo013.g00t5ukk.216wpc78/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhappylifestyleshop%2F1185-070255%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhappylifestyleshop%2Fi%2F10142180%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "ハッピーライフスタイルショップ",
+    "shopCode": "happylifestyleshop",
+    "discoveredAt": "2026-12-26T22:43:41.223Z",
+    "lastSeenAt": "2026-12-26T22:43:41.223Z"
+  },
+  {
+    "id": "rakuten-c2npbnrpdhvyojewodcxmzm2",
+    "source": "discovered",
+    "publicationRoute": "new",
+    "itemCode": "scintitur:10871336",
+    "name": "【送料無料】エルパ (ELPA) LEDセンサーライト2灯 約3.0m 耐水性能:IPX4(防沫形) 防犯 センサーが人や車の動きを検知して自動点灯 ESL-SS1002AC エルパ (ELPA) LEDセンサーライト2灯 約3.0m 耐水性能:IPX4(防沫形) 防犯 センサーが人や車の動きを検知して自動点",
+    "brand": "ELPA",
+    "category": "light",
+    "price": 7980,
+    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/scintitur/cabinet/rakus142_0072/b06zym4d8800.jpg?_ex=128x128",
+    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00u5w8k.216wo56b.g00u5w8k.216wp83b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fscintitur%2Fb06zym4d88%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fscintitur%2Fi%2F10871336%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00u5w8k.216wo56b.g00u5w8k.216wp83b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fscintitur%2Fb06zym4d88%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fscintitur%2Fi%2F10871336%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
+    "reviewAverage": 0,
+    "reviewCount": 0,
+    "shopName": "サンティチュール",
+    "shopCode": "scintitur",
+    "discoveredAt": "2026-12-26T22:43:41.223Z",
+    "lastSeenAt": "2026-12-26T22:43:41.223Z"
   },
   {
     "id": "rakuten-cglwcgktc3rvcmu6mtewmjq3mja",
@@ -244,7 +320,7 @@
     "shopName": "MCTACHU商店",
     "shopCode": "mctachu",
     "discoveredAt": "2026-12-23T23:42:13.721Z",
-    "lastSeenAt": "2026-12-25T23:23:41.334Z"
+    "lastSeenAt": "2026-12-26T22:43:41.223Z"
   },
   {
     "id": "rakuten-cmfjay1ryw46mtaxmjiyndk",
@@ -1121,25 +1197,6 @@
     "lastSeenAt": "2026-12-15T14:37:46.160Z"
   },
   {
-    "id": "rakuten-c2hvcc1hbmqtdw5kojewmtg5nzc3",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "shop-and-und:10189777",
-    "name": "エルパ(ELPA) ワイヤレスチャイムドア開閉センサーセット 介護 オフィス 店舗 無線 配線不要 防犯 開閉検知 防犯転用 EWS-S5034",
-    "brand": "ELPA",
-    "category": "sensor",
-    "price": 7045,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/shop-and-und/cabinet/g/25/e9n0ise067-1.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00upytk.216wo51c.g00upytk.216wp204/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fshop-and-und%2Fgr-e9n0ise067%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fshop-and-und%2Fi%2F10189777%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00upytk.216wo51c.g00upytk.216wp204/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fshop-and-und%2Fgr-e9n0ise067%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fshop-and-und%2Fi%2F10189777%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 0,
-    "reviewCount": 0,
-    "shopName": "ショップアンドアンド",
-    "shopCode": "shop-and-und",
-    "discoveredAt": "2026-12-14T08:33:26.746Z",
-    "lastSeenAt": "2026-12-14T08:33:26.746Z"
-  },
-  {
     "id": "rakuten-cgxhexmymzoxmde2mdk1ng",
     "source": "discovered",
     "publicationRoute": "new",
@@ -1273,44 +1330,6 @@
     "lastSeenAt": "2026-12-13T07:56:41.916Z"
   },
   {
-    "id": "rakuten-zgfpa29rdxlhdw1lojewmtkyndiw",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "daikokuyaume:10192420",
-    "name": "ソーラーパネル 屋外バッテリーカメラ専用 屋外 防犯カメラ ソーラー給電用 太陽光給電【 C460/C425/C420S2/C420S1/C420/C410/D210/C660/C400】TP-Link A202 全1種",
-    "brand": "Tapo",
-    "category": "camera",
-    "price": 5756,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/daikokuyaume/cabinet/n20261204100443/b0fh24cwtb-1.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00uk08k.216woc19.g00uk08k.216wpa9d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdaikokuyaume%2Fs-b0fh24cwtb-20261204%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdaikokuyaume%2Fi%2F10192420%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00uk08k.216woc19.g00uk08k.216wpa9d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdaikokuyaume%2Fs-b0fh24cwtb-20261204%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdaikokuyaume%2Fi%2F10192420%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 0,
-    "reviewCount": 0,
-    "shopName": "ダイコク屋本店楽天市場店",
-    "shopCode": "daikokuyaume",
-    "discoveredAt": "2026-12-12T10:04:40.435Z",
-    "lastSeenAt": "2026-12-12T10:04:40.435Z"
-  },
-  {
-    "id": "rakuten-zgrzag9wojewmdewmja4",
-    "source": "discovered",
-    "publicationRoute": "new",
-    "itemCode": "ddshop:10010208",
-    "name": "ムサシ センサーライト かげあかり02 梅墨(うめずみ) KA-02UZ",
-    "brand": "ムサシ",
-    "category": "light",
-    "price": 2720,
-    "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/ddshop/cabinet/19/4954849540622.jpg?_ex=128x128",
-    "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tzu1k.216wof9b.g00tzu1k.216wp46b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fddshop%2F4954849540622%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fddshop%2Fi%2F10010208%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "itemUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tzu1k.216wof9b.g00tzu1k.216wp46b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fddshop%2F4954849540622%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fddshop%2Fi%2F10010208%2F&rafcid=wsc_i_is_b0c8bd61-e9dc-47b2-aa54-0c041f136f2c",
-    "reviewAverage": 0,
-    "reviewCount": 0,
-    "shopName": "でんでんショッピング 楽天市場店",
-    "shopCode": "ddshop",
-    "discoveredAt": "2026-12-12T10:04:40.435Z",
-    "lastSeenAt": "2026-12-12T10:04:40.435Z"
-  },
-  {
     "id": "rakuten-c3byb3v0c2xsyzoxmda2mji2oa",
     "source": "discovered",
     "publicationRoute": "new",
@@ -1422,7 +1441,7 @@
     "shopName": "CANDY HOUSE STORE",
     "shopCode": "candyhouse",
     "discoveredAt": "2026-08-22T19:30:30.378Z",
-    "lastSeenAt": "2026-12-25T23:23:41.334Z"
+    "lastSeenAt": "2026-12-26T22:43:41.223Z"
   },
   {
     "id": "rakuten-a2fnaxrvym91agfuojewmdawmdy3",
@@ -1441,7 +1460,7 @@
     "shopName": "鍵と防犯の専門店smile-security",
     "shopCode": "kagitobouhan",
     "discoveredAt": "2026-09-28T23:48:20.507Z",
-    "lastSeenAt": "2026-12-25T23:23:41.334Z"
+    "lastSeenAt": "2026-12-26T22:43:41.223Z"
   },
   {
     "id": "rakuten-cmlzzxj1bjoxmdawntq4mw",
@@ -1479,7 +1498,7 @@
     "shopName": "Premium Selection 楽天市場店",
     "shopCode": "kitcut-ps",
     "discoveredAt": "2026-08-19T15:48:15.690Z",
-    "lastSeenAt": "2026-12-25T23:23:41.334Z"
+    "lastSeenAt": "2026-12-26T22:43:41.223Z"
   },
   {
     "id": "rakuten-awlrywtha3vzdg9yztoxmdawmta5nq",

@@ -1,6 +1,6 @@
 import {expect,test} from 'vitest';
-import {displayImage,marketFeed,publishableCache} from '../scripts/market-feed.mjs';
-import {cardCopy} from '../src/lib/card-copy';
+import {displayImage,marketFeed,publishableCache} from '../../scripts/market-feed.mjs';
+import {cardCopy} from './card-copy';
 
 const base='https://thumbnail.image.rakuten.co.jp/@0_mall/demo/cabinet/new.jpg';
 const now=Date.parse('2026-12-28T02:00:00Z');

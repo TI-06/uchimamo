@@ -2,115 +2,180 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="30秒でわが家の防犯診断｜ウチマモ" description="住まい、守りたい場所、電源、Wi-Fi、工事可否、予算の6問から家庭防犯の優先対策と商品候補を診断します。">
-  <section class="diagnosis-shell">
-    <div class="site-container diagnosis-wrap">
-      <div class="diagnosis-head"><a href="/" class="back-home">← TOPへ</a><div><span>無料</span><span>登録不要</span><span>個人情報入力なし</span></div></div>
-
-      <div id="diagnosisApp" class="diagnosis-card surface">
-        <div class="progress-head"><div><small id="stepLabel">STEP 1 / 6</small><strong id="questionTitle">住まいのタイプを教えてください</strong></div><span id="percent">17%</span></div>
-        <div class="progress"><i id="progressBar"></i></div>
-        <div id="options" class="option-grid"></div>
-        <div class="controls"><button id="backButton" type="button" class="text-button" disabled>← 戻る</button><small>回答はブラウザ内で診断にのみ使用します</small></div>
-      </div>
-
-      <div id="resultPanel" class="result-panel" hidden>
-        <div class="result-top">
-          <div class="result-copy"><span class="eyebrow">YOUR SECURITY PLAN</span><h1>あなたの防犯プラン</h1><p>入力した条件から、設置しやすさと生活環境を優先して対策候補を整理しました。</p><a href="#whyResult">なぜこの結果？ →</a></div>
-          <div class="score"><div class="score-ring"><strong id="scoreValue">0</strong><small>/100</small></div><div><small>防犯準備スコア</small><strong id="scoreStatus">要対策</strong><span>ウチマモ独自診断</span></div></div>
-        </div>
-
-        <div class="result-grid">
-          <section><div class="result-section-head"><span>01</span><div><small>PRIORITY</small><h2>優先して対策したいこと</h2></div></div><div id="priorities" class="priority-list"></div></section>
-          <section><div class="result-section-head"><span>02</span><div><small>PRODUCTS</small><h2>条件に合う商品候補</h2></div></div><div id="recommendations" class="recommend-list"></div></section>
-        </div>
-
-        <div id="whyResult" class="why-result surface"><div><span class="eyebrow">WHY THIS RESULT?</span><h2>診断結果の考え方</h2></div><div><p>商品単体の人気順ではなく、あなたが選んだ「設置場所・Wi-Fi・電源・穴あけ可否・予算」を優先して候補を絞っています。</p><p>ウチマモ評価と楽天市場レビューは別の指標です。価格・在庫・最新仕様は購入前に販売ページで確認してください。</p></div></div>
-
-        <div class="result-actions"><div><strong>条件を変えてもう一度診断</strong><small>別の場所や家族の住まいでも試せます。</small></div><button id="restartButton" type="button" class="btn-secondary">最初からやり直す</button><a class="btn-primary" href="/products/">全商品から探す <span>→</span></a></div>
-      </div>
-    </div>
+ <div class="plan">
+  <header><small id="kicker">ウチマモ　／　無料・30秒診断</small><h1 id="mainTitle">わが家の防犯診断</h1></header>
+  <section id="diagnosisApp">
+   <div id="stepLabel"></div><div id="meter" aria-hidden="true"></div>
+   <h2 id="questionTitle" tabindex="-1"></h2>
+   <p id="hint"></p>
+   <div id="options" aria-labelledby="questionTitle" role="group"></div>
+   <div class="controls"><button id="backButton">← 戻る</button><small id="trail"></small></div>
+   <noscript>診断にはJavaScriptが必要です。<a href="/security/">設置条件から探す</a></noscript>
   </section>
+  <section id="resultPanel" hidden>
+    <h2 tabindex="-1" id="first"></h2>
+    <div id="summary"></div><button id="quickEdit">回答を確認・変更する ↓</button>
+    <div class="today"><strong>今日できること</strong><p id="today"></p></div>
+    <ol id="priorities"></ol>
+    <a id="guide">関連する防犯記事を読む →</a>
+    <hr/>
+    <h2>条件に合う商品候補</h2>
+    <p>仕様確認済みの商品から、設置条件と本体価格で絞り込みました。「わからない」とした条件は購入前にご確認ください。</p>
+    <div id="recommendations"></div>
+    <a id="compare" hidden>候補をまとめて比較する →</a>
+    <details id="change"><summary>回答を変更する</summary><div id="answers"></div></details>
+    <div class="controls"><button id="restartButton">最初からやり直す</button><a href="/products/">商品一覧へ →</a></div>
+  </section>
+ </div>
+ <p class="privacy">登録不要　・　回答はこのページ内だけで使用します</p>
 </BaseLayout>
 <script>
   import products from '../../data/products.json';
   import cache from '../../data/rakuten-cache.json';
-  import { diagnoseSecurity } from '../../lib/diagnosis';
-
+  import { diagnoseSecurity, type DiagnosisAnswers } from '../../lib/diagnosis';
+  import type { Product } from '../../types/product';
   const questions = [
-    { key: 'residence', title: '住まいのタイプを教えてください', subtitle: '設置方法や守るべき場所の傾向が変わります', options: [['house','戸建て','持ち家の一戸建て'],['apartment','マンション','分譲マンション'],['rental','賃貸','賃貸住宅・アパート'],['parents-home','実家','離れて暮らす家族の家'],['vacant-home','空き家','普段は人がいない家']] },
-    { key: 'place', title: 'いちばん守りたい場所は？', subtitle: 'まず1か所に絞って優先順位を出します', options: [['entrance','玄関','鍵・来訪者対策'],['window','窓','侵入・開閉対策'],['parking','駐車場','車・屋外監視'],['garden','庭','敷地への侵入対策'],['backdoor','勝手口','死角になりやすい出入口'],['indoor','室内','見守り・異常検知']] },
-    { key: 'power', title: '設置場所に電源はありますか？', subtitle: 'カメラ・ライト選びで重要な条件です', options: [['available','ある','コンセント等を使える'],['none','ない','バッテリー・ソーラーを優先'],['unknown','わからない','条件を広めに判定']] },
+    { key: 'residence', title: '住まいのタイプを教えてください', subtitle: '全6問。選択肢を押すと次に進みます。', options: [['house','戸建て','持ち家の一戸建て'],['apartment','マンション','分譲マンション'],['rental','賃貸','賃貸住宅・アパート'],['parents-home','実家','離れて暮らす家族の家'],['vacant-home','空き家','普段は人がいない家']] },
+    { key: 'place', title: 'いちばん気になる場所は？', subtitle: 'まずは1か所。あとから別の場所も試せます。', options: [['entrance','玄関','鍵・来訪者対策'],['window','窓','侵入・開閉対策'],['parking','駐車場','車・屋外監視'],['garden','庭','敷地への侵入対策'],['backdoor','勝手口','死角になりやすい出入口'],['indoor','室内','見守り・異常検知']] },
+    { key: 'power', title: '設置場所に電源はありますか？', subtitle: 'カメラ・ライト選びで重要な条件です', options: [['available','ある','コンセント等を使える'],['none','ない','配線せずに使いたい'],['unknown','わからない','条件を広めに判定']] },
     { key: 'wifi', title: 'Wi-Fiは利用できますか？', subtitle: '実家・空き家・屋外では特に重要です', options: [['available','使える','設置場所までWi-Fiが届く'],['none','使えない','Wi-Fi不要・LTE等を優先'],['unknown','わからない','通信条件を広めに判定']] },
-    { key: 'drilling', title: '壁やドアへの穴あけは可能ですか？', subtitle: '工事不可なら後付け製品を優先します', options: [['no','穴あけNG','賃貸・外壁を傷つけたくない'],['yes','穴あけOK','固定方法の選択肢を広げる'],['unknown','わからない','工事不要をやや優先']] },
-    { key: 'budget', title: 'まず使える予算は？', subtitle: '1か所の対策に使う目安で選んでください', options: [[5000,'〜5,000円','補助錠・センサー中心'],[10000,'〜10,000円','ライト・簡易機器も候補'],[30000,'〜30,000円','カメラ・スマートロックも比較'],[50000,'〜50,000円','複数機器の組み合わせも候補'],[100000,'予算優先なし','機能を優先して選ぶ']] }
+    { key: 'drilling', title: '壁やドアへの穴あけは可能ですか？', subtitle: '賃貸の場合は契約内容も確認しましょう', options: [['no','穴あけNG','賃貸・外壁を傷つけたくない'],['yes','穴あけOK','固定方法の選択肢を広げる'],['unknown','わからない','工事不要をやや優先']] },
+    { key: 'budget', title: '商品1点あたりの予算は？', subtitle: '送料・工事費・月額料金は含みません。', options: [[5000,'〜5,000円','補助錠・センサー中心'],[10000,'〜10,000円','ライト・簡易機器も候補'],[30000,'〜30,000円','カメラ・スマートロックも比較'],[50000,'〜50,000円','高機能な機器も候補'],[0,'上限を決めない','機能を優先して選ぶ']] }
   ];
-  let step = 0;
-  const answers = {};
-  const app = document.querySelector('#diagnosisApp');
-  const result = document.querySelector('#resultPanel');
-  const options = document.querySelector('#options');
-  const back = document.querySelector('#backButton');
-  const escapeHtml = (value) => String(value ?? '').replace(/[&<>'"]/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
-
-  function renderQuestion() {
-    const q = questions[step];
-    const label = document.querySelector('#stepLabel'); const title = document.querySelector('#questionTitle'); const percent = document.querySelector('#percent'); const bar = document.querySelector('#progressBar');
-    if (label) label.textContent = `STEP ${step + 1} / ${questions.length}`;
-    if (title) title.innerHTML = `${q.title}<small>${q.subtitle}</small>`;
-    const pct = Math.round(((step + 1) / questions.length) * 100);
-    if (percent) percent.textContent = `${pct}%`; if (bar instanceof HTMLElement) bar.style.width = `${pct}%`;
-    if (back instanceof HTMLButtonElement) back.disabled = step === 0;
-    if (!options) return;
-    options.innerHTML = '';
-    q.options.forEach(([value, text, sub]) => {
-      const button = document.createElement('button'); button.type = 'button'; button.className = 'option-card';
-      button.innerHTML = `<span class="option-icon">${answers[q.key] === value ? '✓' : '○'}</span><span><strong>${text}</strong><small>${sub}</small></span><b>→</b>`;
-      button.addEventListener('click', () => { answers[q.key] = value; if (step < questions.length - 1) { step++; renderQuestion(); } else showResult(); });
-      options.appendChild(button);
-    });
+  const labels=['住まい','守りたい場所','電源','Wi-Fi','穴あけ','予算'];
+  const guides=['guide/entrance-security-goods','learn/window-supplementary-lock-selection','guide/parking-camera-no-power','learn/sensor-light-home-security','guide/house-security-diy-order','learn/home-security-camera-privacy-neighbor'];
+  const get=(id:string)=>document.getElementById(id)!;
+  const esc=(s:unknown)=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  let step=0,editing=false;
+  const values:(number|string)[]=[];
+  const choice=(i:number)=>questions[i].options.find(o=>o[0]===values[i])?.[1]??'';
+  function focusOn(id:string){
+    get(id).focus({preventScroll:true});
+    document.querySelector('.plan')!.scrollIntoView({block:'start'});
   }
-
-  function recommendationReason(p) {
-    const reasons = [];
-    if (answers.place && p.places?.includes(answers.place)) reasons.push('守りたい場所に対応');
-    if (answers.drilling === 'no' && p.installation?.noDrilling) reasons.push('穴あけNG条件に合致');
-    if (answers.wifi === 'none' && !p.connectivity?.wifiRequired) reasons.push('Wi-Fi不要');
-    if (answers.power === 'none' && (p.power?.battery || p.power?.solar)) reasons.push('コンセントなしでも比較しやすい');
-    if (!p.monthlyFeeRequired) reasons.push('基本は月額不要');
-    return reasons.slice(0,3).join('・') || p.editorial?.bestFor || '入力条件との相性から候補に入りました';
+  function renderQuestion(focus=true){
+    const q=questions[step];
+    get('diagnosisApp').hidden=false;
+    get('resultPanel').hidden=true;
+    get('mainTitle').textContent='わが家の防犯診断';
+    get('kicker').textContent=editing?'回答の変更　／　選ぶと結果に戻ります':'ウチマモ　／　無料・30秒診断';
+    get('stepLabel').textContent='質問 '+(step+1)+' / 6　　'+labels[step];
+    get('meter').innerHTML=labels.map((_,i)=>i<=step?'<i class="on"></i>':'<i></i>').join('');
+    get('questionTitle').textContent=q.title;
+    get('hint').textContent=q.subtitle;
+    get('options').replaceChildren(...q.options.map(([value,label,detail],i)=>{
+      const button=document.createElement('button');
+      button.className='option-card';
+      button.setAttribute('aria-pressed',String(values[step]===value));
+      button.innerHTML=`<b>0${i+1}</b><span>${label}<small>${detail}</small></span>`;
+      button.onclick=()=>{
+        values[step]=value;
+        if(editing || step===5) showResult();
+        else {step++;renderQuestion()}
+      };
+      return button;
+    }));
+    get('backButton').hidden=step===0&&!editing;
+    get('backButton').textContent=editing?'← 変更せずに戻る':'← 戻る';
+    get('trail').textContent=editing?'現在の回答　'+choice(step):step?'回答済み　'+values.slice(0,step).map((_,i)=>choice(i)).join('  /  '):'住所や氏名の入力はありません';
+    if(focus)focusOn('questionTitle');
   }
-
-  function showResult() {
-    const output = diagnoseSecurity(answers, products);
-    if (app instanceof HTMLElement) app.hidden = true; if (result instanceof HTMLElement) result.hidden = false;
-    const score = document.querySelector('#scoreValue'); if (score) score.textContent = String(output.score);
-    const status = document.querySelector('#scoreStatus'); if (status) status.textContent = output.score >= 75 ? '比較的整えやすい' : output.score >= 55 ? '対策を追加したい' : '優先対策あり';
-    const priorities = document.querySelector('#priorities'); if (priorities) priorities.innerHTML = output.priorities.map((item, i) => `<article class="priority"><span>${String(i+1).padStart(2,'0')}</span><div><small class="level ${item.level}">${item.level.toUpperCase()}</small><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.reason)}</p></div></article>`).join('');
-    const recommendations = document.querySelector('#recommendations');
-    if (recommendations) {
-      recommendations.innerHTML = output.recommendedProductIds.map((id, i) => {
-        const p = products.find((item) => item.id === id); if (!p) return '';
-        const r = cache[id];
-        const price = r?.price ? `¥${Number(r.price).toLocaleString('ja-JP')}` : '価格確認中';
-        const image = r?.imageUrl ? `<button type="button" data-photo aria-label="画像を拡大　${escapeHtml(p.name)}"><img src="${escapeHtml(r.imageUrl)}" data-fallback="${escapeHtml(r.originalImageUrl)}" data-shop="${escapeHtml(r.shopName)}" alt="${escapeHtml(r.name || p.name)}" /></button>` : `<span class="recommend-placeholder">${escapeHtml(p.brand.slice(0,2))}</span>`;
-        const review = r?.reviewAverage > 0 ? `<span class="recommend-review">楽天市場レビュー <b>★ ${Number(r.reviewAverage).toFixed(1)}</b> (${Number(r.reviewCount || 0).toLocaleString('ja-JP')}件)</span>` : '';
-        const rakuten = r?.affiliateUrl ? `<a class="recommend-buy" href="${escapeHtml(r.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener">楽天で価格を見る</a>` : '';
-        return `<article class="recommend"><div class="recommend-rank">0${i+1}</div><div class="recommend-image">${image}</div><div class="recommend-copy"><small>${escapeHtml(p.brand)}</small><strong>${escapeHtml(p.name)}</strong><p>${escapeHtml(recommendationReason(p))}</p><div class="recommend-meta"><span>ウチマモ評価 <b>${p.score}</b></span>${review}</div><div class="recommend-price"><small>楽天市場</small><b>${price}</b></div><div class="recommend-links"><a href="/products/${encodeURIComponent(p.id)}/">商品詳細 →</a>${rakuten}</div></div></article>`;
-      }).join('') || '<div class="no-match surface">該当候補が少ないため、商品一覧から条件を広げて探してください。</div>';
-    }
-    result?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  function recommend(p:Product,a:DiagnosisAnswers){
+    const r=cache[p.id as keyof typeof cache];
+    const why=[choice(1)+'向け',p.installation.noDrilling?'穴あけ不要':'',p.power.solar?'ソーラー対応':p.power.battery?'電池・バッテリー式':'',!p.connectivity.wifiRequired?'Wi-Fi不要':a.wifi==='none'?'LTE対応':''].filter(Boolean);
+    const checks=[p.connectivity.lteSupported && a.wifi==='none'?'SIM契約と通信料を確認':p.connectivity.wifiRequired?'Wi-Fiの電波を確認':'',p.monthlyFeeRequired?'月額料金あり':'',p.editorial?.cautions?.[0]||'設置面の寸法を確認'].filter(Boolean);
+    const date=new Date(r.fetchedAt).toLocaleDateString('ja-JP',{timeZone:'Asia/Tokyo'});
+    return `<article>
+     <div class="recommend-image">${r.imageUrl?`<button data-photo aria-label="画像を拡大　${esc(p.name)}"><img src="${esc(r.imageUrl)}" data-fallback="${esc(Reflect.get(r,'originalImageUrl'))}" data-shop="${esc(r.shopName)}" alt="${esc(p.name)}"/></button>`:''}</div>
+     <div><small>${esc(p.brand)}　／　PR</small><h3>${esc(p.name)}</h3>
+     <p class="reason">${esc(why.join('・'))}</p>
+     <p>購入前に　${esc(checks.join('。'))}</p>
+     <strong>¥${Number(r.price).toLocaleString('ja-JP')}</strong> <small>${date} 確認</small>
+     <div class="links"><a href="/products/${encodeURIComponent(p.id)}/">商品詳細 →</a>${r.affiliateUrl?`<a href="${esc(r.affiliateUrl)}" target="_blank" rel="noopener sponsored nofollow">楽天で確認 ↗</a>`:''}</div></div>
+    </article>`;
   }
-
-  back?.addEventListener('click', () => { if (step > 0) { step--; renderQuestion(); } });
-  document.querySelector('#restartButton')?.addEventListener('click', () => { Object.keys(answers).forEach((key) => delete answers[key]); step = 0; if (result instanceof HTMLElement) result.hidden = true; if (app instanceof HTMLElement) app.hidden = false; renderQuestion(); window.scrollTo({top:0,behavior:'smooth'}); });
-  renderQuestion();
+  function showResult(){
+    editing=false;
+    const a=Object.fromEntries(questions.map((q,i)=>[q.key,values[i]])) as unknown as DiagnosisAnswers;
+    const {priorities,recommendedProductIds:ids}=diagnoseSecurity(a,products as Product[],cache);
+    get('diagnosisApp').hidden=true;
+    get('resultPanel').hidden=false;
+    get('kicker').textContent='診断結果　／　'+choice(0);
+    get('mainTitle').textContent=choice(1)+'の防犯プラン';
+    get('first').textContent='まずは、'+priorities[0].title;
+    get('summary').textContent=[choice(0),choice(4),a.budget?'予算 '+a.budget.toLocaleString('ja-JP')+'円以内':'予算上限なし'].join('・');
+    get('today').textContent=priorities[0].reason;
+    get('priorities').innerHTML=priorities.slice(1).map(t=>`<li><strong>${t.title}</strong><p>${t.reason}</p></li>`).join('');
+    get('guide').setAttribute('href','/'+guides[questions[1].options.findIndex(o=>o[0]===a.place)]+'/');
+    get('recommendations').innerHTML=ids.map(id=>recommend((products as Product[]).find(p=>p.id===id)!,a)).join('')||'<p class="today">現在の条件で価格まで確認できた商品はありません。下の「回答を変更する」から、予算や設置場所を選び直せます。</p>';
+    get('compare').hidden=ids.length<2;
+    get('compare').setAttribute('href','/compare/?ids='+encodeURIComponent(ids.join(',')));
+    get('change').removeAttribute('open');
+    get('answers').replaceChildren(...questions.map((_,i)=>{
+      const b=document.createElement('button');
+      b.textContent=labels[i]+'　'+choice(i)+'　変更 ›';
+      b.onclick=()=>{step=i;editing=true;renderQuestion()};
+      return b;
+    }));
+    focusOn('first');
+  }
+  get('backButton').onclick=()=>{if(editing)showResult();else if(step>0){step--;renderQuestion()}};
+  get('restartButton').onclick=()=>{step=0;values.length=0;renderQuestion()};
+  get("quickEdit").onclick=()=>{get("change").setAttribute("open","");get("change").scrollIntoView();get("change").querySelector("summary")!.focus({preventScroll:true})};
+  renderQuestion(false);
 </script>
-<style>
-  .diagnosis-shell{min-height:calc(100vh - 72px);padding:34px 0 78px;background:#f5f6f4}.diagnosis-wrap{max-width:980px}.diagnosis-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;font-size:.64rem;font-weight:800;color:var(--slate-500)}.back-home:hover{color:var(--navy-950)}.diagnosis-head>div{display:flex;gap:5px}.diagnosis-head span{background:#fff;color:var(--slate-600);border:1px solid var(--slate-200);padding:4px 8px;border-radius:999px}.diagnosis-card{padding:36px 40px;min-height:540px;background:#fff}.progress-head{display:flex;justify-content:space-between;gap:20px}.progress-head small{display:block;color:var(--blue-700);font-size:.62rem;font-weight:900;letter-spacing:.12em}.progress-head strong{display:block;font-size:1.55rem;color:var(--navy-950);margin-top:6px;line-height:1.4}.progress-head strong :global(small){display:block;color:var(--slate-500);font-size:.7rem;font-weight:600;letter-spacing:0;margin-top:5px}.progress-head>span{color:var(--slate-500);font-size:.66rem;font-weight:800}.progress{height:4px;background:var(--slate-100);border-radius:99px;margin:18px 0 32px;overflow:hidden}.progress i{display:block;height:100%;width:17%;background:var(--navy-900);border-radius:99px;transition:width .25s ease}.option-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.option-grid :global(.option-card){text-align:left;border:1px solid var(--slate-200);background:#fff;border-radius:13px;min-height:86px;padding:14px 15px;display:grid;grid-template-columns:34px 1fr 18px;align-items:center;gap:10px;cursor:pointer;color:var(--slate-900);transition:.16s ease}.option-grid :global(.option-card:hover){border-color:#adb9c4;background:#fafbfb;transform:translateY(-1px);box-shadow:var(--shadow-sm)}.option-grid :global(.option-icon){width:31px;height:31px;display:grid;place-items:center;border-radius:9px;background:var(--warm-100);color:var(--navy-900);font-weight:900}.option-grid :global(.option-card strong){display:block;font-size:.82rem}.option-grid :global(.option-card small){display:block;color:var(--slate-500);font-size:.64rem;margin-top:3px}.option-grid :global(.option-card b){color:var(--slate-400)}.controls{display:flex;justify-content:space-between;align-items:center;margin-top:30px;border-top:1px solid var(--slate-200);padding-top:18px}.controls small{color:var(--slate-400);font-size:.58rem}.text-button{border:0;background:transparent;color:var(--blue-700);font-weight:800;font-size:.68rem;cursor:pointer}.text-button:disabled{color:var(--slate-300);cursor:default}
-  .result-panel[hidden]{display:none}.result-top{background:var(--navy-950);border-radius:18px;padding:34px 38px;display:flex;justify-content:space-between;align-items:center;gap:30px;color:white}.result-copy .eyebrow{color:#9bb9d2}.result-copy h1{font-size:2.2rem;letter-spacing:-.04em;margin:4px 0}.result-copy p{margin:0;color:#a8b8c7;font-size:.8rem;max-width:580px}.result-copy>a{display:inline-block;margin-top:12px;color:#d8e4ed;font-size:.62rem;font-weight:900}.score{display:flex;align-items:center;gap:13px}.score-ring{width:94px;height:94px;border-radius:50%;border:7px solid rgba(255,255,255,.14);border-top-color:#fff;border-right-color:#fff;display:grid;place-items:center;position:relative}.score-ring strong{font-size:1.8rem}.score-ring small{position:absolute;bottom:14px;font-size:.5rem;color:#9fb1c2}.score>div:last-child small{display:block;color:#9fb1c2;font-size:.56rem}.score>div:last-child strong{display:block;font-size:.82rem}.score>div:last-child span{display:block;color:#7890a6;font-size:.5rem;margin-top:3px}
-  .result-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;margin-top:42px}.result-section-head{display:flex;gap:10px;align-items:center;margin-bottom:13px}.result-section-head>span{color:var(--slate-400);font-size:.58rem;font-weight:900}.result-section-head small{display:block;color:var(--blue-700);font-size:.5rem;font-weight:900;letter-spacing:.1em}.result-section-head h2{font-size:1.05rem;color:var(--navy-950);margin:1px 0}.priority-list,.recommend-list{display:grid;gap:9px}.priority-list :global(.priority){background:#fff;border:1px solid var(--slate-200);border-radius:12px;padding:14px;display:grid;grid-template-columns:34px 1fr;gap:10px}.priority-list :global(.priority>span){color:var(--slate-400);font-size:.58rem;font-weight:900}.priority-list :global(.priority strong){display:block;font-size:.77rem}.priority-list :global(.priority p){font-size:.63rem;color:var(--slate-500);margin:3px 0}.priority-list :global(.level){font-size:.5rem;font-weight:900}.priority-list :global(.level.high){color:var(--red-600)}.priority-list :global(.level.medium){color:var(--orange-600)}.priority-list :global(.level.low){color:var(--green-600)}
-  .recommend-list :global(.recommend){position:relative;background:#fff;border:1px solid var(--slate-200);border-radius:13px;display:grid;grid-template-columns:130px 1fr;overflow:hidden}.recommend-list :global(.recommend-rank){position:absolute;left:8px;top:6px;color:var(--slate-400);font-size:.5rem;font-weight:900;z-index:2}.recommend-list :global(.recommend-image){background:#f4f5f3;display:grid;place-items:center;padding:13px;border-right:1px solid var(--slate-200)}.recommend-list :global(.recommend-image img){width:100%;height:105px;object-fit:contain}.recommend-list :global(.recommend-placeholder){width:54px;height:54px;border-radius:13px;background:#fff;display:grid;place-items:center;font-weight:900}.recommend-list :global(.recommend-copy){padding:13px}.recommend-list :global(.recommend-copy>small){display:block;color:var(--blue-700);font-size:.5rem;font-weight:900}.recommend-list :global(.recommend-copy>strong){display:block;font-size:.73rem;line-height:1.45;margin:2px 0}.recommend-list :global(.recommend-copy>p){font-size:.59rem;color:var(--green-600);font-weight:800;margin:4px 0 7px}.recommend-list :global(.recommend-meta){display:flex;gap:8px;flex-wrap:wrap;color:var(--slate-500);font-size:.5rem}.recommend-list :global(.recommend-meta b){color:var(--navy-950)}.recommend-list :global(.recommend-review b){color:var(--orange-600)}.recommend-list :global(.recommend-price){margin-top:6px}.recommend-list :global(.recommend-price small){color:var(--slate-500);font-size:.48rem;margin-right:6px}.recommend-list :global(.recommend-price b){font-size:.78rem}.recommend-list :global(.recommend-links){display:flex;gap:10px;margin-top:7px}.recommend-list :global(.recommend-links a){font-size:.55rem;color:var(--blue-700);font-weight:900}.recommend-list :global(.recommend-links .recommend-buy){color:var(--navy-950)}.no-match{padding:18px;color:var(--slate-500);font-size:.7rem}
-  .why-result{margin-top:38px;padding:25px 28px;display:grid;grid-template-columns:.6fr 1.4fr;gap:40px}.why-result h2{font-size:1.1rem;margin:3px 0}.why-result p{margin:0;color:var(--slate-600);font-size:.67rem}.why-result p+p{margin-top:8px}.result-actions{margin-top:18px;background:#fff;border:1px solid var(--slate-200);border-radius:13px;padding:17px 18px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px}.result-actions strong{display:block;font-size:.72rem}.result-actions small{display:block;color:var(--slate-500);font-size:.56rem}.result-actions .btn-primary,.result-actions .btn-secondary{min-height:40px;font-size:.64rem}
-  @media(max-width:760px){.diagnosis-shell{padding-top:20px}.diagnosis-card{padding:25px 20px;min-height:500px}.option-grid{grid-template-columns:1fr}.result-top{display:block;padding:28px 22px}.score{margin-top:22px}.result-grid{grid-template-columns:1fr;gap:30px}.why-result{grid-template-columns:1fr;gap:10px}.result-actions{grid-template-columns:1fr 1fr}.result-actions>div{grid-column:1/-1}.recommend-list :global(.recommend){grid-template-columns:110px 1fr}}
-  @media(max-width:480px){.diagnosis-head>div span:nth-child(3){display:none}.progress-head strong{font-size:1.28rem}.recommend-list :global(.recommend){grid-template-columns:1fr}.recommend-list :global(.recommend-image){height:150px;border-right:0;border-bottom:1px solid var(--slate-200)}.recommend-list :global(.recommend-image img){height:130px}.result-actions{grid-template-columns:1fr}.result-actions>div{grid-column:auto}}
+<style is:global>
+.plan{width:min(760px,94%);margin:clamp(12px,3vw,40px) auto 16px;background:white;border-radius:24px;border:1px solid #d9e6df;overflow:hidden;color:#123e40;scroll-margin-top:84px;box-shadow:0 18px 50px #153f3809}
+.plan [hidden]{display:none!important}
+.plan header{padding:22px 4%;background:linear-gradient(90deg,#123e40 60%,transparent),url(/home-evening.webp) right 55% / 44% auto no-repeat #123e40;color:white}
+.plan header small{color:#ffda76;letter-spacing:.06em}
+.plan h1,.plan h2,.plan h3{font-weight:750;letter-spacing:.01em;line-height:1.45;text-wrap:pretty}
+.plan h1{color:white;font-size:clamp(21px,4vw,28px);margin:5px 0 0}
+.plan h2{font-size:clamp(20px,3vw,25px);outline:none;margin-bottom:8px}
+.plan h3{font-size:18px}
+.plan section{padding:4%}
+.plan p,.plan #summary{font-size:15px;line-height:1.8;margin:6px 0 12px}
+.plan small,.plan #stepLabel,.privacy{font-size:13px;color:#466760;line-height:1.6}
+.plan #meter{display:flex;gap:6px;margin:10px 0 24px}
+.plan i{flex:1;background:#dfeae5;height:6px;border-radius:6px}
+.plan i.on{background:#088876}
+.plan #options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.plan button,.plan summary{cursor:pointer}
+.plan .option-card,.plan #answers button{border:1px solid #bdd7cc;display:flex;align-items:center;text-align:left;gap:14px;padding:15px;border-radius:15px;font-weight:700;font-size:18px;line-height:1.5}
+.plan .option-card small{display:block;font-weight:400}
+.plan .option-card b{display:grid;place-items:center;flex:none;border-radius:12px;background:#e8f4ee;width:42px;height:42px;color:#086859;font-size:16px}
+.plan button[aria-pressed=true],.plan button:focus-visible,.plan #answers button:hover{border-color:#088876;background:#eaf6ef}
+@media(hover:hover){.plan .option-card:hover{border-color:#088876;background:#eaf6ef}}
+.plan .controls,.plan .links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.plan .controls{margin-top:14px;justify-content:space-between}
+.plan .controls button,.plan a{color:#10665d;display:inline-flex;align-items:center;font-weight:700;font-size:15px;min-height:44px}
+.plan #quickEdit{color:#10665d;font-weight:700;font-size:14px;min-height:44px;margin-top:-8px}
+.plan #change{scroll-margin-top:90px}
+.plan .today{padding:18px;background:#edf6ef;border-radius:14px;margin-top:14px}
+.plan .today p{margin-bottom:0}
+.plan ol{list-style:decimal;padding-left:22px;margin-top:20px}
+.plan li{padding-left:5px}
+.plan hr{border-color:#dce8e0;margin:18px 0 22px}
+.plan article{display:grid;grid-template-columns:28% 1fr;gap:20px;align-items:center;border-top:1px solid #dce8e0;padding:20px 0 10px}
+.plan article p{font-size:14px;margin:6px 0}
+.plan article .reason{color:#06705f;font-weight:650}
+.plan article img{width:100%;aspect-ratio:1;object-fit:contain}
+.plan #compare,.plan summary{background:#125553;color:white;text-align:center;display:block;padding:14px;border-radius:12px;font-weight:bold;margin:12px 0}
+.plan #compare{background:#e4f2ea;color:#104f48}
+.plan #answers button{font-size:15px;padding:12px;margin:6px 0;width:100%}
+.privacy{text-align:center;margin:0 auto 68px;font-size:12px}
+@media(max-width:600px){
+.plan{border-radius:18px;scroll-margin-top:74px}
+.plan section{padding:18px 16px}
+.plan #options{grid-template-columns:1fr;gap:8px;margin:14px 0}
+.plan .option-card{padding:9px 12px;font-size:16px;gap:10px;border-radius:12px}
+.plan .option-card small{font-size:12px}
+.plan #meter{margin:8px 0 16px}
+.plan p,.plan #summary{font-size:14px}
+.plan article{grid-template-columns:1fr;gap:6px}
+.plan .recommend-image{text-align:center}
+.plan .recommend-image img{width:164px}
+.plan header{background-size:auto,auto 100%}
+.plan .controls{margin-top:8px}
+}
 </style>

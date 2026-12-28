@@ -38,3 +38,24 @@ describe('diagnoseSecurity', () => {
     expect(result.recommendedProductIds[0]).not.toBe('camera-parking');
   });
 });
+
+const base = {residence:'rental',place:'parking',power:'none',wifi:'available',drilling:'no',budget:5000} as const;
+it('uses the current price and excludes missing or over-budget offers',()=>{
+ for(const price of [0,5001,NaN]) expect(diagnoseSecurity(base,products,{'camera-parking':{price}}).recommendedProductIds).toEqual([]);
+ expect(diagnoseSecurity(base,products,{'camera-parking':{price:5000}}).recommendedProductIds).toEqual(['camera-parking']);
+});
+it('does not present mount or battery prices as device prices',()=>{
+ for(const name of ['カメラ用ソーラーパネル','カメラ取付金具','CR123A 電池']) expect(diagnoseSecurity(base,products,{'camera-parking':{price:200,name}}).recommendedProductIds).toEqual([]);
+});
+it('keeps practical advice when no product qualifies',()=>{
+ const result=diagnoseSecurity({...base,place:'window',power:'unknown'},products,{});
+ expect(result.recommendedProductIds).toEqual([]);
+ expect(result.priorities[0].reason).toContain('サッシ');
+ expect(result.priorities[2].reason).toContain('コンセント');
+});
+it('excludes incompatible installation and power requirements',()=>{
+ const camera=products[0];
+ const fixed={...camera,installation:{...camera.installation,noDrilling:false}};
+ const wired={...camera,power:{ac:true,battery:false,solar:false}};
+ expect(diagnoseSecurity(base,[fixed,wired]).recommendedProductIds).toEqual([]);
+});

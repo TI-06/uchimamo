@@ -1,0 +1,31 @@
+name: Rakuten live check
+on:
+  push:
+    branches: [verify/rakuten-20261228]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.20.0'
+          package-manager-cache: false
+      - name: Check live products and discovery without pushing data
+        env:
+          RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
+          RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
+          RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
+        run: |
+          node scripts/sync-rakuten.mjs > /dev/null
+          node scripts/discover-rakuten.mjs > /dev/null
+          node <<'NODE'
+          const s=require('./src/data/rakuten-sync-status.json'), d=require('./src/data/discovery-summary.json')
+          console.log({success:s.successCount,skipped:s.skippedCount,errors:s.failureCount,queries:d.successfulQueries,failed:d.failedQueries,incoming:d.incomingCandidates,published:d.publishedProducts})
+          if(s.failureCount || s.successCount<25 || d.failedQueries || !d.incomingCandidates || !d.publishedProducts) process.exit(1)
+          NODE

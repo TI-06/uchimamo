@@ -1,3 +1,4 @@
+import { resolveOffers, imageState } from './offer-images.mjs';
 import { request } from './rakuten-request.mjs';
 import { readFile, writeFile, appendFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -296,7 +297,35 @@ function buildSearchUrl(rule, sort, appId, affiliateId) {
   return url;
 }
 
-export async function runDiscovery({ fetchImpl = fetch, now = new Date() } = {}) {
+export async function checkOffers(rows, nowIso, fetchImpl=fetch, fetchImage=fetch) {
+  const {RAKUTEN_APP_ID,RAKUTEN_AFFILIATE_ID,RAKUTEN_ACCESS_KEY}=process.env;
+  const curated=await loadCuratedCatalog();
+  const failed=[];
+  const report=await resolveOffers(rows,async(row,model)=>{
+    const rules=discoveryConfig.rules.filter(r=>r.category===row.category);
+    if(!rules.length) return [];
+    await sleep(1300);
+    const url=buildSearchUrl({...rules[0],keyword:model},'-reviewCount',RAKUTEN_APP_ID,RAKUTEN_AFFILIATE_ID);
+    url.searchParams.delete('field');
+    try {
+      const response=await request(fetchImpl,url,{headers:{accessKey:RAKUTEN_ACCESS_KEY,Referer:RAKUTEN_REFERER,Origin:RAKUTEN_ORIGIN,'User-Agent':USER_AGENT},signal:AbortSignal.timeout(35000)});
+      if(!response.ok) throw Error('Search failed');
+      const offers=[];
+      for(const item of extractRows(await response.json())){
+        if(curated.itemCodes.has(item.itemCode)||matchesCuratedModel(item.itemName,row.category,curated.products))continue;
+        const candidate=rules.map(rule=>normalizeCandidate(item,rule,nowIso)).find(c=>c.coreEligible && c.itemCode && c.itemUrl && c.shopCode);
+        if(!candidate)continue;
+        candidate.status='published';
+        candidate.publicationRoute=candidate.publicationRoute||'new';
+        offers.push({...buildPublicDiscovered([candidate])[0],discoveredAt:row.discoveredAt});
+      }
+      return offers;
+    } catch {failed.push(row.itemCode);return []}
+  },row=>imageState(row,fetchImage));
+  return {...report,failed};
+}
+
+export async function runDiscovery({ fetchImpl = fetch, now = new Date(), fetchImage=fetch } = {}) {
   const { RAKUTEN_APP_ID, RAKUTEN_ACCESS_KEY, RAKUTEN_AFFILIATE_ID } = process.env;
   if (!RAKUTEN_APP_ID || !RAKUTEN_ACCESS_KEY || !RAKUTEN_AFFILIATE_ID) {
     throw new Error('RAKUTEN_APP_ID / RAKUTEN_ACCESS_KEY / RAKUTEN_AFFILIATE_ID を設定してください。');
@@ -395,7 +424,7 @@ export async function runDiscovery({ fetchImpl = fetch, now = new Date() } = {})
     : row);
   merged = applyPublicationRoutes(merged, previousMap, nowIso);
   merged = dedupePublishedModels(merged);
-  const publicRows = buildPublicDiscovered(merged);
+  const {result:publicRows,...images}=await checkOffers(buildPublicDiscovered(merged),nowIso,fetchImpl,fetchImage);
   const summary = buildDiscoverySummary(merged, {
     checkedAt: nowIso,
     successfulQueries,
@@ -403,6 +432,11 @@ export async function runDiscovery({ fetchImpl = fetch, now = new Date() } = {})
     incomingCandidates: incoming.length
   });
 
+  summary.images=images;
+  summary.publishedProducts=publicRows.length;
+  summary.publishedNew=publicRows.filter(r=>r.publicationRoute==='new').length;
+  summary.publishedPopular=publicRows.length-summary.publishedNew;
+  if(images.failed.length || images.uncertain.length) console.warn('::warning::一部の画像または代替販売店の確認を保留しました');
   await writeFile(CANDIDATE_PATH, `${JSON.stringify(merged, null, 2)}\n`, 'utf8');
   await writeFile(DISCOVERED_PATH, `${JSON.stringify(publicRows, null, 2)}\n`, 'utf8');
   await writeFile(SUMMARY_PATH, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');

@@ -1,0 +1,35 @@
+name: Verify offers
+on:
+  push:
+    branches: [verify/offer-images-20261228]
+permissions:
+  contents: read
+concurrency:
+  group: rakuten-catalog
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    env:
+      RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
+      RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
+      RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.20.0'
+          package-manager-cache: false
+      - run: |
+          node --input-type=module <<'NODE'
+          import {checkOffers} from './scripts/discover-rakuten.mjs';
+          import {readFileSync} from 'node:fs';
+          const rows=JSON.parse(readFileSync('src/data/discovered-products.json'));
+          const {result,...stats}=await checkOffers(rows,new Date().toISOString());
+          console.log(JSON.stringify(stats));
+          for(const x of result.filter(x=>/AC2030|AC3045/.test(x.name))) console.log(x.name,x.shopCode,x.itemCode,x.price,x.imageUrl);
+          if(stats.uncertain.length||stats.failed.length||result.some(t=>/asahiprocureace:1239703[38]/.test(t.itemCode)))process.exit(1);
+          NODE

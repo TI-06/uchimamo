@@ -4,10 +4,13 @@ on:
     branches: [verify/rakuten-20261228]
 permissions:
   contents: read
+concurrency:
+  group: rakuten-catalog
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
         with:
@@ -22,9 +25,13 @@ jobs:
           RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
           RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
         run: |
-          echo "Testing $GITHUB_SHA"
+          sleep 10
           node scripts/sync-rakuten.mjs > /dev/null
-          node scripts/discover-rakuten.mjs > /dev/null
+          node --input-type=module <<'NODE'
+          import { runDiscovery } from './scripts/discover-rakuten.mjs'
+          const result=await runDiscovery()
+          console.log('recheck failures', result.errors.filter(e=>e.sort==='itemCode').map(e=>e.message))
+          NODE
           node <<'NODE'
           const s=require('./src/data/rakuten-sync-status.json'), d=require('./src/data/discovery-summary.json')
           console.log({success:s.successCount,skipped:s.skippedCount,errors:s.failureCount,queries:d.successfulQueries,failed:d.failedQueries,incoming:d.incomingCandidates,published:d.publishedProducts})

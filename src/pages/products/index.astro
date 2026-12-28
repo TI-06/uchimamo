@@ -13,12 +13,12 @@ const cache = cacheJson as Record<string, RakutenCacheItem>;
 const discovered = discoveredJson as DiscoveredProduct[];
 const totalProducts = products.length + discovered.length;
 const latestCheckedAt = Object.values(cache).map((item) => item.fetchedAt).filter(Boolean).sort().at(-1);
-const latestCheckedLabel = latestCheckedAt ? new Intl.DateTimeFormat('ja-JP', { year:'numeric', month:'long', day:'numeric' }).format(new Date(latestCheckedAt)) : '商品情報を確認中';
+const latestCheckedLabel = latestCheckedAt ? new Intl.DateTimeFormat('ja-JP', { timeZone:'Asia/Tokyo', year:'numeric', month:'long', day:'numeric' }).format(new Date(latestCheckedAt)) : '商品情報を確認中';
 ---
 <BaseLayout title="防犯用品を条件から探す｜ウチマモ" description="工事不要、Wi-Fi不要、電源不要、ソーラー、月額不要などの条件から家庭用防犯用品を比較できます。">
   <section class="finder-hero">
     <div class="site-container hero-inner">
-      <div><span class="eyebrow">PRODUCT SELECT</span><h1>わが家の条件に合う<br />防犯用品を選ぶ。</h1><p>仕様確認済み商品と、楽天市場から自動発掘した新着商品をひとつの一覧で探せます。</p></div>
+      <div><span class="eyebrow">PRODUCT SELECT</span><h1>わが家の条件に合う<br />防犯用品を選ぶ。</h1><p>仕様確認済み商品と、楽天市場から自動発掘した商品をひとつの一覧で探せます。</p></div>
       <div class="hero-meta">
         <span><small>掲載中</small><strong>{totalProducts}商品</strong></span>
         <span><small>仕様確認済み</small><strong>{products.length}商品</strong></span>
@@ -46,7 +46,7 @@ const latestCheckedLabel = latestCheckedAt ? new Intl.DateTimeFormat('ja-JP', { 
         </div>
         <div class="active-filters" id="activeFilters" hidden></div>
         <div class="catalog-scope">
-          <div><span class="scope verified"><i></i>仕様確認済み {products.length}</span><span class="scope discovered"><i></i>新着・自動発掘 {discovered.length}</span></div>
+          <div><span class="scope verified"><i></i>仕様確認済み {products.length}</span><span class="scope discovered"><i></i>自動掲載 {discovered.length}</span></div>
           <p id="discoveredFilterNotice" hidden>仕様確認前の商品は詳細条件検索から除外しています。カテゴリ検索では表示されます。</p>
         </div>
         <div class="products-grid" id="productsGrid">

@@ -13,7 +13,7 @@ const categoryLabels = {
   light: 'センサーライト'
 } as const;
 const checkedAt = rakuten?.fetchedAt
-  ? new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: 'numeric', day: 'numeric' }).format(new Date(rakuten.fetchedAt))
+  ? new Intl.DateTimeFormat('ja-JP', { timeZone:'Asia/Tokyo', year: 'numeric', month: 'numeric', day: 'numeric' }).format(new Date(rakuten.fetchedAt))
   : undefined;
 ---
 <article class:list={['product-card', { compact }]} data-product-card data-id={product.id} data-category={product.category} data-place={product.places.join(',')} data-no-drilling={String(product.installation.noDrilling)} data-no-wifi={String(!product.connectivity.wifiRequired)} data-no-power={String((product.power.battery || product.power.solar) && !product.power.ac)} data-solar={String(product.power.solar)} data-monthly-free={String(!product.monthlyFeeRequired)}>

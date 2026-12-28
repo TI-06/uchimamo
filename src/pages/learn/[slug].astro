@@ -1,4 +1,5 @@
 ---
+import RelatedReading from '../../components/RelatedReading.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { seoArticles, type SeoArticle } from '../../data/seo-articles';
 import { absoluteUrl, normalizeSiteUrl } from '../../lib/seo';
@@ -78,6 +79,7 @@ const structuredData = {
 
         <section class="editorial-note"><span>EDITORIAL / PR POLICY</span><p>本記事は商品を一律に推奨するものではなく、設置条件や運用方法を整理するための情報です。関連商品へのリンクにはアフィリエイト広告を含む場合があります。</p><a href="/affiliate-policy/">広告掲載方針を見る →</a></section>
 
+        <RelatedReading slug={article.slug} />
         <section class="article-cta">
           <div><span class="eyebrow">NEXT ACTION</span><h2>自宅の条件に合う商品へ絞り込む</h2><p>記事で必要な条件が整理できたら、仕様確認済みの商品を比較できます。</p></div>
           <div class="cta-links"><a class="btn-primary" href={productHref}>関連商品を見る <span>→</span></a><a href={relatedSecurityHref}>条件別の選び方を見る →</a></div>

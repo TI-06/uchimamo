@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, appendFile } from 'node:fs/promises';
 import { candidateScore, selectRakutenCandidate } from './rakuten-match.mjs';
 
 const ENDPOINT = 'https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701';
@@ -82,7 +82,7 @@ for (const [index, product] of products.entries()) {
   url.searchParams.set('formatVersion', '2');
   url.searchParams.set('applicationId', RAKUTEN_APP_ID);
   url.searchParams.set('affiliateId', RAKUTEN_AFFILIATE_ID);
-  url.searchParams.set('hits', '5');
+  url.searchParams.set('hits', product.rakuten.modelTokens?.length ? '30' : '5');
   if (product.rakuten.itemCode) url.searchParams.set('itemCode', product.rakuten.itemCode);
   else url.searchParams.set('keyword', product.rakuten.keyword);
 
@@ -185,6 +185,14 @@ const status = {
 
 await writeFile(STATUS_PATH, `${JSON.stringify(status, null, 2)}\n`, 'utf8');
 console.log(`楽天同期サマリー: enabled=${enabledCount}, success=${successCount}, skip=${skippedCount}, review=${needsReview.length}, error=${failureCount}`);
+
+if (process.env.GITHUB_STEP_SUMMARY) {
+  const report = ['## 楽天の価格確認', '成功 ' + successCount + ' / ' + enabledCount, '',
+    ...skipped.map(id => '- ' + id + ' — ' + (needsReview.find(r => r.productId === id)?.reason || 'low-match')),
+    ...errors.map(e => '- ' + e.productId + ' — APIエラー')];
+  await appendFile(process.env.GITHUB_STEP_SUMMARY, report.join('\n') + '\n');
+}
+if (skippedCount || failureCount) console.warn('::warning::楽天の未更新商品 ' + (skippedCount + failureCount) + '件。実行サマリーを確認してください。');
 
 if (!ok) {
   console.error('楽天同期に成功した商品が0件です。rakuten-sync-status.json の候補商品を確認してください。');

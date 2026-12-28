@@ -1,0 +1,23 @@
+---
+import { guides } from '../data/guides';
+import { seoArticles } from '../data/seo-articles';
+interface Props { slug: string }
+const {slug} = Astro.props;
+const groups = [
+ ['home-security-before-travel','house-security-diy-order','window-security-retrofit','home-security-budget-10000'],
+ ['window-supplementary-lock-selection','window-security-retrofit','home-security-before-travel'],
+ ['smart-lock-checkpoints','rental-smart-lock-no-drilling','entrance-security-goods','delivery-entrance-security'],
+ ['security-camera-no-wifi','vacant-home-no-wifi-security','security-camera-sd-card-no-subscription','security-camera-cloud-vs-sd'],
+ ['parking-camera-no-power','battery-security-camera-charging','solar-security-camera','outdoor-camera-no-drilling'],
+ ['detached-house-security-camera-placement','home-security-camera-privacy-neighbor','security-camera-night-vision','sensor-light-home-security']
+];
+const links = groups.find(g=>g.includes(slug))?.filter(s=>s!==slug).slice(0,2).map(s=>{
+ const guide = guides.find(g=>g.slug===s);
+ const article = guide ?? seoArticles.find(a=>a.slug===s);
+ return {title:article?.title,href:'/'+(guide?'guide':'learn')+'/'+s+'/'};
+}).filter(l=>l.title);
+---
+{links?.length && <nav aria-label="関連記事"><h2>あわせて読みたい</h2>{links.map(l=><a href={l.href}>{l.title} →</a>)}</nav>}
+<style>
+nav{margin:24px 0 36px;border-top:2px solid #125553}h2{margin:18px 0 8px;font-size:1.2rem;font-weight:700}a{display:block;padding:14px 0;border-bottom:1px solid #c7d4ce;color:#125553;font-weight:600}a:hover{text-decoration:underline}
+</style>

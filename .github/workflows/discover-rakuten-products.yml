@@ -18,8 +18,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: discover-rakuten-products
-  cancel-in-progress: true
+  group: rakuten-catalog
+  cancel-in-progress: false
 
 jobs:
   discover:
@@ -46,7 +46,8 @@ jobs:
             echo "available=true" >> "$GITHUB_OUTPUT"
           else
             echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "Rakuten Secrets are not configured. Skipping discovery."
+            echo "::error::Rakuten Secrets are not configured. Skipping discovery."
+            exit 1
           fi
       - name: Install dependencies
         if: steps.credentials.outputs.available == 'true'
@@ -68,6 +69,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add $FILES
             git commit -m "chore: refresh discovered product catalog"
+            git pull --rebase origin main
             git push origin main
           fi
       - name: Fail when discovery failed

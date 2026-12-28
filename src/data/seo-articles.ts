@@ -69,7 +69,8 @@ const originals: SeoArticle[] = [
       {heading:'家族が別々に出る日は、最後の人に引き継ぐ', paragraphs:[
         '「窓は確認済み。駐車場に荷物を運んだので、勝手口だけもう一度お願い」と、確認が残った場所を具体的に伝えます。',
         '確認中に閉まりにくい窓が見つかったら、場所と状態をメモしておきましょう。賃貸なら管理会社に相談し、修理が必要かを確かめてから補助錠を検討します。'
-      ]}
+      ]},
+      {heading:'帰宅してから、止めていた配達を確認', paragraphs:['出発前に控えた予定と照らし合わせ、新聞や定期便がいつ再開するかを確認します。郵便物の保管を依頼した場合は、帰宅当日に届くとは限りません。不在届の期間と配達予定を確認しましょう。']}
     ]
   },
   {
@@ -268,7 +269,7 @@ for (const [path, item] of Object.entries(journal)) {
       !item.source?.url.startsWith('https://') || !item.source.label ||
       !item.publishedAt || !Number.isFinite(Date.parse(item.publishedAt)) ||
       !Number.isFinite(Date.parse(item.updatedAt)) || item.updatedAt<item.publishedAt ||
-      !item.sections?.length || item.sections.some(s=>!s.heading || !s.paragraphs?.length)) {
+      !(item.sections?.length >= 4) || item.sections.some(s=>!s.heading || !s.paragraphs?.length)) {
     throw new Error('記事の必須項目、日付、重複を確認してください '+path);
   }
   known.add(item.slug);

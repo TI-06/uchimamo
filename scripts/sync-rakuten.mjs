@@ -1,3 +1,4 @@
+import { request } from './rakuten-request.mjs';
 import { readFile, writeFile, appendFile } from 'node:fs/promises';
 import { candidateScore, selectRakutenCandidate } from './rakuten-match.mjs';
 
@@ -87,7 +88,7 @@ for (const [index, product] of products.entries()) {
   else url.searchParams.set('keyword', product.rakuten.keyword);
 
   try {
-    const response = await fetch(url, {
+    const response = await request(fetch, url, {
       headers: {
         accessKey: RAKUTEN_ACCESS_KEY,
         Referer: RAKUTEN_REFERER,
@@ -165,7 +166,7 @@ for (const [index, product] of products.entries()) {
     console.error(`[error] ${product.id}: ${message}`);
   }
 
-  if (index < products.length - 1) await sleep(1100);
+  if (index < products.length - 1) await sleep(1300);
 }
 
 const ok = enabledCount === 0 || successCount > 0;

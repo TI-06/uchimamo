@@ -27,7 +27,7 @@ const structuredData = {
       inLanguage: 'ja',
       author: { '@type': 'Organization', name: 'ウチマモ編集部', url: `${base}/about/` },
       publisher: { '@type': 'Organization', name: 'ウチマモ', url: base },
-      datePublished: article.updatedAt,
+      datePublished: article.publishedAt ?? article.updatedAt,
       dateModified: article.updatedAt
     },
     {

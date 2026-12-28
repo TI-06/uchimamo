@@ -11,7 +11,8 @@ const groups = [
  ['parking-camera-no-power','battery-security-camera-charging','solar-security-camera','outdoor-camera-no-drilling'],
  ['detached-house-security-camera-placement','home-security-camera-privacy-neighbor','security-camera-night-vision','sensor-light-home-security']
 ];
-const links = groups.find(g=>g.includes(slug))?.filter(s=>s!==slug).slice(0,2).map(s=>{
+const explicit=seoArticles.find(a=>a.slug===slug)?.related;
+const links = (explicit ?? groups.find(g=>g.includes(slug)))?.filter(s=>s!==slug).slice(0,2).map(s=>{
  const guide = guides.find(g=>g.slug===s);
  const article = guide ?? seoArticles.find(a=>a.slug===s);
  return {title:article?.title,href:'/'+(guide?'guide':'learn')+'/'+s+'/'};

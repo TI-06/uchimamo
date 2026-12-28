@@ -22,7 +22,7 @@ const articleJsonLd = {
   author: { '@type': 'Organization', name: 'ウチマモ' },
   publisher: { '@type': 'Organization', name: 'ウチマモ' },
   datePublished: '2026-08-19',
-  dateModified: '2026-08-19'
+  dateModified: guide.updatedAt ?? '2026-08-19'
 };
 const productHref = guide.productQuery ? `/products/?${guide.productQuery}` : '/products/';
 ---
@@ -32,7 +32,7 @@ const productHref = guide.productQuery ? `/products/?${guide.productQuery}` : '/
   <article class="article">
     <header class="article-hero">
       <div class="site-container article-narrow">
-        <div class="meta"><span class="category">{guide.category}</span><span>{guide.readMinutes}分で読めます</span><span>更新 2026.08.19</span><a href="/about/">編集方針</a></div>
+        <div class="meta"><span class="category">{guide.category}</span><span>{guide.readMinutes}分で読めます</span><span>更新 {(guide.updatedAt ?? '2026-08-19').replaceAll('-', '.')}</span><a href="/about/">編集方針</a></div>
         <h1>{guide.title}</h1>
         <p class="lead">{guide.description}</p>
         <div class="reader-line"><small>この記事はこんな人向け</small><strong>{guide.category}の防犯を、商品購入の前に順序立てて考えたい人</strong></div>

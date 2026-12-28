@@ -1,3 +1,4 @@
+import { request } from './rakuten-request.mjs';
 import { readFile, writeFile, appendFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { discoveryConfig, evaluateCandidate, firstImageUrl } from './discovery-policy.mjs';
@@ -316,7 +317,7 @@ export async function runDiscovery({ fetchImpl = fetch, now = new Date() } = {})
   for (const [index, { rule, sort }] of queries.entries()) {
     const url = buildSearchUrl(rule, sort, RAKUTEN_APP_ID, RAKUTEN_AFFILIATE_ID);
     try {
-      const response = await fetchImpl(url, {
+      const response = await request(fetchImpl, url, {
         headers: {
           accessKey: RAKUTEN_ACCESS_KEY,
           Referer: RAKUTEN_REFERER,
@@ -345,7 +346,7 @@ export async function runDiscovery({ fetchImpl = fetch, now = new Date() } = {})
       errors.push({ rule: rule.id, sort, message: error instanceof Error ? error.message : String(error) });
       console.error(`[discovery:error] ${rule.id} ${sort}: ${errors.at(-1).message}`);
     }
-    if (index < queries.length - 1) await sleep(1100);
+    if (index < queries.length - 1) await sleep(1300);
   }
 
   if (successfulQueries === 0) {
@@ -361,12 +362,12 @@ export async function runDiscovery({ fetchImpl = fetch, now = new Date() } = {})
   for (const row of pending.slice(0, 100)) {
     const rule = discoveryConfig.rules.find(r => r.category === row.category && r.keyword === row.sourceKeyword);
     if (!rule) continue;
-    await sleep(1100);
+    await sleep(1300);
     const url = buildSearchUrl(rule, '-updateTimestamp', RAKUTEN_APP_ID, RAKUTEN_AFFILIATE_ID);
     for (const key of ['keyword','sort','field','NGKeyword','minPrice','maxPrice']) url.searchParams.delete(key);
     url.searchParams.set('itemCode', row.itemCode);
     try {
-      const response = await fetchImpl(url, { headers: {
+      const response = await request(fetchImpl, url, { headers: {
         accessKey: RAKUTEN_ACCESS_KEY, Referer: RAKUTEN_REFERER, Origin: RAKUTEN_ORIGIN, 'User-Agent': USER_AGENT
       }});
       if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -383,7 +384,7 @@ export async function runDiscovery({ fetchImpl = fetch, now = new Date() } = {})
       }
       rechecked++;
     } catch (error) {
-      errors.push({rule:rule.id, sort:'itemCode', message:'recheck failed'});
+      errors.push({rule:rule.id, sort:'itemCode', message:String(error.message).match(/^HTTP [0-9]{3}/ )?.[0] || 'recheck failed'});
     }
   }
 

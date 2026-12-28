@@ -1,0 +1,36 @@
+name: Journal checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['editorial/**', 'renewal/**']
+permissions:
+  contents: read
+jobs:
+  journal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.20.0'
+          package-manager-cache: false
+      - run: corepack enable
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
+      - name: Verify published pages
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync,readdirSync} from 'node:fs';
+          const read = name => readFileSync('dist/'+name,'utf8');
+          const sitemap = read('sitemap.xml'), home=read('index.html');
+          for(const file of readdirSync('src/data/journal').filter(f=>f.endsWith('.json'))){
+            const path='learn/'+file.slice(0,-5)+'/';
+            if(!sitemap.includes('/'+path+'<') || !home.includes('/'+path+'"') ||
+              !read(path+'index.html').includes('<h1')) throw Error('Article missing '+path);
+          }
+          NODE

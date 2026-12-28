@@ -16,6 +16,8 @@ export interface SeoArticle {
   category: string;
   readMinutes: number;
   updatedAt: string;
+  publishedAt?: string;
+  related?: string[];
   conclusion: string;
   sections: SeoArticleSection[];
   source: SeoArticleSource;
@@ -43,7 +45,7 @@ const npaAction: SeoArticleSource = {
   url: 'https://www.npa.go.jp/safetylife/seianki26/theme_b/b_e_1_main.html'
 };
 
-export const seoArticles: SeoArticle[] = [
+const originals: SeoArticle[] = [
   {
     slug: 'home-security-before-travel',
     title: '帰省や旅行で家を空ける前に｜留守中の防犯チェックリスト',
@@ -256,3 +258,19 @@ export const seoArticles: SeoArticle[] = [
     ]
   }
 ];
+
+const journal = import.meta.glob<SeoArticle>('./journal/*.json', {eager:true, import:'default'});
+const known = new Set(originals.map(a=>a.slug));
+for (const [path, item] of Object.entries(journal)) {
+  if (path !== './journal/'+item.slug+'.json' || !/^[a-z0-9-]+$/.test(item.slug) ||
+      known.has(item.slug) || !item.title?.trim() || !item.description?.trim() ||
+      !item.conclusion?.trim() || !item.category || !(item.readMinutes>0) ||
+      !item.source?.url.startsWith('https://') || !item.source.label ||
+      !item.publishedAt || !Number.isFinite(Date.parse(item.publishedAt)) ||
+      !Number.isFinite(Date.parse(item.updatedAt)) || item.updatedAt<item.publishedAt ||
+      !item.sections?.length || item.sections.some(s=>!s.heading || !s.paragraphs?.length)) {
+    throw new Error('記事の必須項目、日付、重複を確認してください '+path);
+  }
+  known.add(item.slug);
+}
+export const seoArticles = [...Object.values(journal),...originals].sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));

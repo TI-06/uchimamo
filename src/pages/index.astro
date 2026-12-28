@@ -36,12 +36,15 @@ const articles = [...seoArticles.map(a=>({...a,href:'/learn/'+a.slug+'/'})), ...
   {picks.length ? <><p>PR　楽天市場から自動発掘した商品のうち、直近48時間に価格を確認できたものを掲載しています。最新価格と設置条件は販売ページでご確認ください。診断・比較には、仕様を確認した編集済み商品のみを使います。</p>
    <div class="topics">{picks.map(product=><DiscoveredProductCard product={product}/>)}</div></> :
    <p>楽天市場の掲載情報を確認中です。<a href="/security/">設置条件から探す →</a></p>}
-  <details><summary>30秒診断でわかること</summary>
-    <p>入力例　01 住まい（戸建て）／ 02 気になる場所（玄関・窓）／ 03 設置条件（穴あけ不可）</p>
-    <strong>結果例　あなたなら、まずこの3対策</strong>
-    <p>玄関の施錠を確認する、窓に補助錠が付くかを調べる、開閉センサーの設置場所を決める。</p>
-  </details>
-  <div class="row"><h2>わが家に合う対策は？</h2><a href="/diagnosis/"><b>無料診断　→</b></a></div>
+  <section class="start-plan">
+    <div><small>無料　／　登録不要　／　全6問</small>
+    <h2>30秒診断でわかること</h2>
+    <p>01 住まい　 02 気になる場所　 03 設置条件</p>
+    <p>電源やWi-Fiがわからなくても大丈夫。予算に合う商品と、買う前に確認することがわかります。</p>
+    <a href="/diagnosis/"><b>わが家の防犯診断を始める　→</b></a></div>
+    <div><small>診断例　／　賃貸の窓</small><h3>あなたなら、まずこの3対策</h3>
+    <ol><li>窓の鍵とサッシのすき間を確認</li><li>穴あけ不要の補助錠を探す</li><li>必要に応じて開閉センサーを追加</li></ol></div>
+  </section>
  </div>
 </BaseLayout>
 <script>
@@ -68,7 +71,13 @@ const articles = [...seoArticles.map(a=>({...a,href:'/learn/'+a.slug+'/'})), ...
 .paths{display:flex;justify-content:center;gap:5%;border-block:1px solid #c7d4ce;padding:13px 0;font-weight:bold;font-size:clamp(11px,2.7vw,16px)}
 .paths a:hover{text-decoration:underline}
 .row h2 small{font-size:.65em}
-details{margin-top:30px;padding:20px;background:#e2ede5;border-radius:12px}
+.start-plan{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:24px;margin:32px 0;padding:4%;background:#e2ede5;border-radius:20px}
+.start-plan div+div{background:white;border-radius:16px;padding:22px}
+.start-plan h2,.start-plan h3{margin:8px 0;font-weight:700}
+.start-plan p{margin:10px 0 16px}
+.start-plan ol{list-style:decimal;padding-left:20px;line-height:2}
+.start-plan small{color:#11695d;font-weight:600}
+@media(max-width:760px){.start-plan{grid-template-columns:1fr;padding:18px;gap:16px}.start-plan ol{font-size:14px}}
 summary{cursor:pointer;font-weight:bold}details p{margin:12px 0}
 .season{display:block;background:#f7e9ca;padding:16px 22px;border-radius:12px;font-weight:bold;margin:14px 0}
 .journal{padding:22px 0 64px;color:#11393c}

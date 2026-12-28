@@ -9,6 +9,7 @@ on:
       - '.github/workflows/discover-rakuten-products.yml'
       - 'scripts/discover-rakuten.mjs'
       - 'scripts/discovery-policy.mjs'
+      - 'scripts/offer-images.mjs'
       - 'src/data/discovery-rules.json'
   schedule:
     # 04:10 JST (19:10 UTC)
@@ -58,7 +59,7 @@ jobs:
         continue-on-error: true
         run: pnpm discover:rakuten
       - name: Commit discovery result
-        if: always() && steps.credentials.outputs.available == 'true'
+        if: steps.discovery.outcome == 'success'
         shell: bash
         run: |
           FILES="src/data/product-candidates.json src/data/discovered-products.json src/data/discovery-summary.json"

@@ -66,7 +66,7 @@ const cache = cacheJson as Record<string, RakutenCacheItem>;
     const r = cache[p.id];
     const price = r?.price ? `¥${Number(r.price).toLocaleString('ja-JP')}` : '価格確認中';
     const review = r?.reviewAverage > 0 ? `<div class="summary-review"><small>楽天市場レビュー</small><strong>★ ${Number(r.reviewAverage).toFixed(1)}</strong><span>(${Number(r.reviewCount || 0).toLocaleString('ja-JP')}件)</span></div>` : '';
-    const image = r?.imageUrl ? `<img src="${escapeHtml(r.imageUrl)}" alt="" />` : `<div class="summary-placeholder">${escapeHtml(p.brand.slice(0,2))}</div>`;
+    const image = r?.imageUrl ? `<button type="button" data-photo aria-label="画像を拡大　${escapeHtml(p.name)}"><img src="${escapeHtml(r.imageUrl)}" data-fallback="${escapeHtml(r.originalImageUrl)}" data-shop="${escapeHtml(r.shopName)}" alt="${escapeHtml(r.name || p.name)}" /></button>` : `<div class="summary-placeholder">${escapeHtml(p.brand.slice(0,2))}</div>`;
     const buy = r?.affiliateUrl ? `<a class="btn-secondary" href="${escapeHtml(r.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener">楽天で価格を見る</a>` : '';
     const checked = formatCheckedAt(r?.fetchedAt);
     return `<article class="summary-card"><button class="summary-remove" type="button" data-remove-id="${escapeHtml(p.id)}" aria-label="比較から外す">×</button><div class="summary-number">0${index+1}</div><div class="summary-image">${image}</div><div class="summary-body"><small>${escapeHtml(p.brand)}</small><h2>${escapeHtml(p.name)}</h2><div class="summary-score"><span>ウチマモ評価</span><strong>${p.score}</strong><small>/100</small></div><div class="summary-price"><small>楽天市場</small><strong>${price}</strong></div>${review}${checked ? `<div class="summary-checked">${checked}確認</div>` : ''}<div class="summary-actions"><a class="btn-primary" href="/products/${encodeURIComponent(p.id)}/">商品詳細</a>${buy}</div></div></article>`;
@@ -120,7 +120,7 @@ const cache = cacheJson as Record<string, RakutenCacheItem>;
 
   function productHeader(p) {
     const r = cache[p.id];
-    const image = r?.imageUrl ? `<img src="${escapeHtml(r.imageUrl)}" alt="" />` : '';
+    const image = r?.imageUrl ? `<button type="button" data-photo aria-label="画像を拡大　${escapeHtml(p.name)}"><img src="${escapeHtml(r.imageUrl)}" data-fallback="${escapeHtml(r.originalImageUrl)}" data-shop="${escapeHtml(r.shopName)}" alt="${escapeHtml(r.name || p.name)}" /></button>` : '';
     const price = r?.price ? `¥${Number(r.price).toLocaleString('ja-JP')}` : '価格確認中';
     const buy = r?.affiliateUrl ? `<a href="${escapeHtml(r.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener">楽天で見る</a>` : `<a href="/products/${encodeURIComponent(p.id)}/">詳細を見る</a>`;
     return `<div class="matrix-product">${image}<div><small>${escapeHtml(p.brand)}</small><strong>${escapeHtml(p.name)}</strong><span>${price}</span>${buy}</div></div>`;

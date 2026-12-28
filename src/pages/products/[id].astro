@@ -1,4 +1,5 @@
 ---
+import ProductPhoto from '../../components/ProductPhoto.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import productsJson from '../../data/products.json';
@@ -29,7 +30,7 @@ const alternatives = products.filter((item) => item.id !== product.id && (item.c
 
   <section class="detail-hero">
     <div class="site-container detail-grid">
-      <div class="media surface">{rakuten?.imageUrl ? <img src={rakuten.imageUrl} alt={rakuten.name || product.name} width="520" height="420" /> : <div class="placeholder"><span>{product.brand.slice(0,2)}</span><small>商品画像を確認中</small></div>}</div>
+      <div class="media surface">{rakuten?.imageUrl ? <ProductPhoto src={rakuten.imageUrl} fallback={rakuten.originalImageUrl} name={rakuten.name || product.name} shop={rakuten.shopName} detail /> : <div class="placeholder"><span>{product.brand.slice(0,2)}</span><small>商品画像を確認中</small></div>}</div>
       <div class="info">
         <div class="brand">{product.brand}</div>
         <h1>{product.name}</h1>

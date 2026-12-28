@@ -54,7 +54,7 @@ const latestCheckedLabel = latestCheckedAt ? new Intl.DateTimeFormat('ja-JP', { 
           {discovered.map((product) => <DiscoveredProductCard product={product} />)}
         </div>
         <div id="emptyState" class="empty surface" hidden><span aria-hidden="true">⌕</span><strong>条件に合う商品がありません</strong><p>条件を1つ外すか、防犯診断から探してみてください。</p><button class="btn-secondary" type="button">条件をリセット</button></div>
-        <p class="catalog-footnote">自動発掘商品は、設置条件・通信・電源などの仕様確認が完了するまで防犯診断・詳細条件比較・ウチマモ独自評価の対象外です。</p>
+        <p class="catalog-footnote">価格・設置条件は楽天市場の販売ページでもご確認ください。自動発掘商品は、設置条件・通信・電源などの仕様確認が完了するまで防犯診断・詳細条件比較・ウチマモ独自評価の対象外です。</p>
       </div>
     </div>
   </section>
@@ -79,6 +79,7 @@ const latestCheckedLabel = latestCheckedAt ? new Intl.DateTimeFormat('ja-JP', { 
   const compareBar = document.querySelector('#compareBar');
   const compareCount = document.querySelector('#compareCount');
   const compareLink = document.querySelector('#compareLink');
+  const escapeHtml = (value) => String(value ?? '').replace(/[&<>'"]/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
   const compareItems = document.querySelector('#compareItems');
   const activeFilters = document.querySelector('#activeFilters');
   const discoveredFilterNotice = document.querySelector('#discoveredFilterNotice');
@@ -160,7 +161,7 @@ const latestCheckedLabel = latestCheckedAt ? new Intl.DateTimeFormat('ja-JP', { 
       const product = products.find((item) => item.id === id);
       const rakuten = cache[id];
       if (!product) return '';
-      const image = rakuten?.imageUrl ? `<img src="${rakuten.imageUrl}" alt="" />` : `<span class="mini-placeholder">${product.brand.slice(0,1)}</span>`;
+      const image = rakuten?.imageUrl ? `<button type="button" data-photo aria-label="画像を拡大　${escapeHtml(product.name)}"><img src="${escapeHtml(rakuten.imageUrl)}" data-fallback="${escapeHtml(rakuten.originalImageUrl)}" data-shop="${escapeHtml(rakuten.shopName)}" alt="${escapeHtml(rakuten.name || product.name)}" /></button>` : `<span class="mini-placeholder">${product.brand.slice(0,1)}</span>`;
       return `<div class="compare-mini" title="${product.name}">${image}<span>${product.name}</span><button type="button" data-remove-compare="${id}" aria-label="${product.name}を比較から外す">×</button></div>`;
     }).join('');
     compareItems.querySelectorAll('[data-remove-compare]').forEach((button) => button.addEventListener('click', () => {

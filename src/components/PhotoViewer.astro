@@ -16,6 +16,13 @@
      return;
    }
    img.dataset.failed='true';
+   const card=img.closest<HTMLElement>('[data-discovered-card]');
+   if(card){
+     card.dataset.unavailable='true';
+     card.hidden=true;
+     document.dispatchEvent(new Event('offer-unavailable'));
+     return;
+   }
    const trigger=img.closest('button[data-photo]');
    if(trigger instanceof HTMLButtonElement) {
      trigger.disabled=true;

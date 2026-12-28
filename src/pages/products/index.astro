@@ -20,9 +20,9 @@ const latestCheckedLabel = latestCheckedAt ? new Intl.DateTimeFormat('ja-JP', { 
     <div class="site-container hero-inner">
       <div><span class="eyebrow">PRODUCT SELECT</span><h1>わが家の条件に合う<br />防犯用品を選ぶ。</h1><p>仕様確認済み商品と、楽天市場から自動発掘した商品をひとつの一覧で探せます。</p></div>
       <div class="hero-meta">
-        <span><small>掲載中</small><strong>{totalProducts}商品</strong></span>
+        <span><small>掲載中</small><strong id="catalogTotal">{totalProducts}商品</strong></span>
         <span><small>仕様確認済み</small><strong>{products.length}商品</strong></span>
-        <span><small>自動発掘</small><strong>{discovered.length}商品</strong></span>
+        <span><small>自動発掘</small><strong id="catalogAuto">{discovered.length}商品</strong></span>
         <span><small>商品情報</small><strong>{latestCheckedLabel}確認</strong></span>
         <a href="/about/">選定・評価方針 →</a>
       </div>
@@ -46,7 +46,7 @@ const latestCheckedLabel = latestCheckedAt ? new Intl.DateTimeFormat('ja-JP', { 
         </div>
         <div class="active-filters" id="activeFilters" hidden></div>
         <div class="catalog-scope">
-          <div><span class="scope verified"><i></i>仕様確認済み {products.length}</span><span class="scope discovered"><i></i>自動掲載 {discovered.length}</span></div>
+          <div><span class="scope verified"><i></i>仕様確認済み {products.length}</span><span class="scope discovered"><i></i>自動掲載 <span id="autoCount">{discovered.length}</span></span></div>
           <p id="discoveredFilterNotice" hidden>仕様確認前の商品は詳細条件検索から除外しています。カテゴリ検索では表示されます。</p>
         </div>
         <div class="products-grid" id="productsGrid">
@@ -123,7 +123,7 @@ const latestCheckedLabel = latestCheckedAt ? new Intl.DateTimeFormat('ja-JP', { 
       let matches = categoryMatches;
 
       if (isDiscovered) {
-        matches = categoryMatches && !detailedFilterActive;
+        matches = categoryMatches && !detailedFilterActive && node.dataset.unavailable !== 'true';
       } else {
         matches = categoryMatches
           && (!(place instanceof HTMLSelectElement) || !place.value || (node.dataset.place || '').split(',').includes(place.value))
@@ -138,11 +138,18 @@ const latestCheckedLabel = latestCheckedAt ? new Intl.DateTimeFormat('ja-JP', { 
       if (matches) visible++;
     });
 
+    const available = cards.filter(card=>!card.hasAttribute('data-unavailable'));
+    const auto = available.filter(card=>card.hasAttribute('data-discovered-card')).length;
+    document.getElementById('catalogTotal').textContent = available.length + '商品';
+    document.getElementById('catalogAuto').textContent = auto + '商品';
+    document.getElementById('autoCount').textContent = String(auto);
     if (count) count.textContent = String(visible);
     if (empty instanceof HTMLElement) empty.hidden = visible > 0;
     if (discoveredFilterNotice instanceof HTMLElement) discoveredFilterNotice.hidden = !detailedFilterActive;
     renderActiveFilters();
   }
+
+  document.addEventListener('offer-unavailable',applyFilters);
 
   function resetFilters() {
     if (category instanceof HTMLSelectElement) category.value = '';

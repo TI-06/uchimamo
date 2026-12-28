@@ -1,14 +1,31 @@
 {
-  "checkedAt": "2026-12-28T03:07:11.362Z",
+  "checkedAt": "2026-12-28T08:02:08.904Z",
   "successfulQueries": 22,
   "failedQueries": 0,
-  "incomingCandidates": 541,
-  "totalCandidates": 10288,
-  "publishedProducts": 76,
-  "publishedNew": 72,
-  "publishedPopular": 4,
-  "candidateOnly": 1585,
-  "rejected": 3998,
+  "incomingCandidates": 533,
+  "totalCandidates": 10364,
+  "publishedProducts": 81,
+  "publishedNew": 76,
+  "publishedPopular": 5,
+  "candidateOnly": 1669,
+  "rejected": 4025,
   "curatedDuplicates": 200,
-  "discoveredDuplicates": 15
+  "discoveredDuplicates": 16,
+  "images": {
+    "replacements": [
+      {
+        "from": "asahiprocureace:12397038",
+        "to": "daishinshop:18123878",
+        "model": "LED-AC3045"
+      },
+      {
+        "from": "asahiprocureace:12397033",
+        "to": "wakui-shop:10009518",
+        "model": "LED-AC2030"
+      }
+    ],
+    "hidden": [],
+    "uncertain": [],
+    "failed": []
+  }
 }

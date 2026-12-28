@@ -1,0 +1,82 @@
+<dialog id="photo-viewer" aria-labelledby="photo-name">
+  <form method="dialog"><button aria-label="閉じる" autofocus>×</button></form>
+  <img alt="" width="600" height="600" />
+  <strong id="photo-name"></strong>
+  <p></p>
+</dialog>
+<script>
+ const viewer=document.querySelector<HTMLDialogElement>('#photo-viewer')!;
+ const photo=viewer.querySelector('img')!;
+ const name=viewer.querySelector('strong')!;
+ const shop=viewer.querySelector('p')!;
+ function recover(img:HTMLImageElement) {
+   if(img.dataset.failed) return;
+   if(img.dataset.fallback && img.src!==img.dataset.fallback){
+     img.src=img.dataset.fallback;
+     return;
+   }
+   img.dataset.failed='true';
+   const trigger=img.closest('button[data-photo]');
+   if(trigger instanceof HTMLButtonElement) {
+     trigger.disabled=true;
+     trigger.setAttribute('aria-label','商品画像を確認中');
+     const placeholder=document.createElement('span');
+     placeholder.className='image-unavailable';
+     placeholder.textContent='画像確認中';
+     trigger.append(placeholder);
+   }
+   img.alt='商品画像を表示できません';
+ }
+ document.addEventListener('error',event=>{
+   const img=event.target;
+   if(img instanceof HTMLImageElement && img.matches('[data-fallback]')) recover(img);
+ },true);
+ document.querySelectorAll<HTMLImageElement>('img[data-fallback]').forEach(img=>{
+   if(img.complete && !img.naturalWidth) recover(img);
+ });
+ document.addEventListener('click',event=>{
+   if(!(event.target instanceof Element)) return;
+   const trigger=event.target.closest('button[data-photo]');
+   const img=trigger?.querySelector('img');
+   if(!img || !img.src || img.dataset.failed) return;
+   name.textContent=img.alt;
+   shop.textContent=img.dataset.shop ? '販売店　'+img.dataset.shop : '';
+   delete photo.dataset.failed;
+   photo.dataset.fallback=img.dataset.fallback || '';
+   photo.src=img.src;
+   photo.alt=img.alt;
+   viewer.showModal();
+ });
+ viewer.addEventListener('click',event=>{
+   const box=viewer.getBoundingClientRect();
+   if(event.target===viewer && (event.clientX<box.left || event.clientX>box.right ||
+     event.clientY<box.top || event.clientY>box.bottom)) viewer.close();
+ });
+</script>
+<style>
+ dialog{border:none;border-radius:18px;color:#143936;padding:16px 22px 22px;margin:auto;width:min(644px,94vw);max-height:92dvh;overflow:auto;overflow-wrap:anywhere}
+ dialog::backdrop{background:#0b2026bd}
+ form{display:flex;justify-content:end}
+ button{border:1px solid #ccdcd6;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}
+ img{width:100%;height:min(55dvh,600px);object-fit:contain;margin-bottom:16px}
+ p{margin-top:8px;font-size:14px}
+ :global(body:has(#photo-viewer[open])){overflow:hidden}
+ :global(button[data-photo]){position:relative;display:block;padding:0;border:0;background:white;cursor:zoom-in;min-width:0;max-width:100%}
+ :global(button[data-photo]:focus-visible){outline:3px solid #007965;outline-offset:-3px}
+ :global(button[data-photo]:disabled){cursor:default}
+ :global(button[data-photo] img){object-fit:contain;max-width:100%;margin:auto}
+ :global(.summary-image),:global(.recommend-image){grid-template-columns:minmax(0,1fr);background:white}
+ :global(.summary-image button[data-photo]),:global(.recommend-image button[data-photo]){width:100%}
+ :global(.matrix-product button[data-photo]){flex-shrink:0}
+ :global(.summary-image img){max-height:100%}
+ :global(.matrix-product img){background:white}
+ :global(.compare-mini button[data-photo]){cursor:zoom-in}
+ :global(button[data-photo]:disabled img){visibility:hidden}
+ :global(.image-unavailable){position:absolute;inset:0;display:grid;place-items:center;background:#f5f7f6;color:#526863;font-size:13px}
+ :global(.matrix-product .image-unavailable),:global(.compare-mini .image-unavailable){font-size:0}
+ :global(.matrix-product .image-unavailable::after),:global(.compare-mini .image-unavailable::after){content:'—';font-size:14px}
+ :global(.compare-mini){max-width:170px;display:grid;grid-template-columns:34px minmax(0,1fr) 20px;gap:6px;align-items:center}
+ :global(.compare-mini img),:global(.compare-mini .mini-placeholder){width:34px;height:34px;border-radius:7px;object-fit:contain}
+ :global(.compare-mini>span){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+ :global(.compare-mini button[data-remove-compare]){cursor:pointer;color:white}
+</style>

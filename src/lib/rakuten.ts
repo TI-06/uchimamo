@@ -21,6 +21,7 @@ export interface RakutenCacheItem {
   reviewAverage?: number;
   reviewCount?: number;
   shopName?: string;
+  originalImageUrl?: string;
   imageUrl?: string;
   fetchedAt: string;
 }

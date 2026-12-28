@@ -9,6 +9,7 @@ export interface DiscoveredProduct {
   brand: string;
   category: ProductCategory;
   price: number;
+  originalImageUrl?: string;
   imageUrl: string;
   affiliateUrl: string;
   itemUrl: string;

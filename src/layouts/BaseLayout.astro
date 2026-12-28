@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/compare-dynamic.css';
+import PhotoViewer from '../components/PhotoViewer.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BottomNav from '../components/BottomNav.astro';
@@ -94,5 +95,6 @@ const productStructuredData = currentProduct
     <main><slot /></main>
     <Footer />
     <BottomNav />
+    <PhotoViewer />
   </body>
 </html>

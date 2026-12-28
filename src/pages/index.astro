@@ -33,7 +33,7 @@ const articles = [...seoArticles.map(a=>({...a,href:'/learn/'+a.slug+'/'})), ...
     <button id="more-articles" hidden>すべての記事を表示 ↓</button>
   </section>
   <div class="row"><h2>楽天市場の防犯用品</h2><a href="/products/">商品一覧　→</a></div>
-  {picks.length ? <><p>PR　楽天市場から自動発掘した商品のうち、直近48時間に価格を確認できたものを掲載しています。診断・比較には、仕様を確認した編集済み商品のみを使います。</p>
+  {picks.length ? <><p>PR　楽天市場から自動発掘した商品のうち、直近48時間に価格を確認できたものを掲載しています。最新価格と設置条件は販売ページでご確認ください。診断・比較には、仕様を確認した編集済み商品のみを使います。</p>
    <div class="topics">{picks.map(product=><DiscoveredProductCard product={product}/>)}</div></> :
    <p>楽天市場の掲載情報を確認中です。<a href="/security/">設置条件から探す →</a></p>}
   <details><summary>30秒診断でわかること</summary>

@@ -1,0 +1,18 @@
+---
+interface Props {src:string; fallback?:string; name:string; shop?:string; detail?:boolean}
+const {src,fallback,name,shop,detail=false}=Astro.props;
+---
+<button type="button" data-photo class:list={['product-photo',{detail}]} aria-label={'画像を拡大　'+name}>
+ <img src={src} data-fallback={fallback || ''} alt={name} data-shop={shop} width="600" height="600" loading={detail?'eager':'lazy'} decoding="async"/>
+ <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6M7 10h6"/></svg></span>
+</button>
+<style>
+ .product-photo{width:100%;height:294px}
+ .product-photo img{box-sizing:border-box;width:100%;height:100%;padding:56px 16px 12px;object-fit:contain}
+ span{position:absolute;top:12px;right:14px;width:40px;height:40px;display:grid;place-items:center;border:1px solid #dce6e3;color:#145550;border-radius:50%;background:#fff}
+ button:hover span{background:#eaf5f0}
+ button:disabled span{display:none}
+ .detail{height:410px}
+ .detail img{padding:56px 20px 12px}
+ @media(max-width:760px){.product-photo{height:270px}.detail{height:300px}}
+</style>

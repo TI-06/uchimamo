@@ -36,7 +36,7 @@ export const GET: APIRoute = () => {
       path: `/products/${product.id}/`,
       lastmod: cache[product.id]?.fetchedAt?.slice(0, 10)
     })),
-    ...guides.map((guide) => ({ path: `/guide/${guide.slug}/`, lastmod: '2026-08-19' }))
+    ...guides.map((guide) => ({ path: `/guide/${guide.slug}/`, lastmod: guide.updatedAt ?? '2026-08-19' }))
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries
     .map(({ path, lastmod }) => `  <url><loc>${absoluteUrl(base, path)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`)

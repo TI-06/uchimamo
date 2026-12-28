@@ -14,7 +14,7 @@ export function getStaticPaths() {
 interface Props { product: Product }
 const { product } = Astro.props;
 const rakuten = cache[product.id];
-const checkedAt = rakuten?.fetchedAt ? new Intl.DateTimeFormat('ja-JP', { year:'numeric', month:'long', day:'numeric' }).format(new Date(rakuten.fetchedAt)) : undefined;
+const checkedAt = rakuten?.fetchedAt ? new Intl.DateTimeFormat('ja-JP', { timeZone:'Asia/Tokyo', year:'numeric', month:'long', day:'numeric' }).format(new Date(rakuten.fetchedAt)) : undefined;
 const placeNames: Record<string,string> = { entrance:'玄関', window:'窓', parking:'駐車場', garden:'庭', backdoor:'勝手口', indoor:'室内' };
 const labels = [
   ['工事・穴あけ不要', product.installation.noDrilling, '設置'], ['DIY設置', product.installation.diy, '設置'], ['屋外対応', product.installation.outdoor, '設置'],

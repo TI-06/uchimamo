@@ -16,6 +16,8 @@ export interface SeoArticle {
   category: string;
   readMinutes: number;
   updatedAt: string;
+  publishedAt?: string;
+  related?: string[];
   conclusion: string;
   sections: SeoArticleSection[];
   source: SeoArticleSource;
@@ -43,7 +45,34 @@ const npaAction: SeoArticleSource = {
   url: 'https://www.npa.go.jp/safetylife/seianki26/theme_b/b_e_1_main.html'
 };
 
-export const seoArticles: SeoArticle[] = [
+const originals: SeoArticle[] = [
+  {
+    slug: 'home-security-before-travel',
+    title: '帰省や旅行で家を空ける前に｜留守中の防犯チェックリスト',
+    category: '留守中の防犯',
+    description: '出発前夜に確認する配達予定、当日の戸締まり、家族での最終確認。帰省や旅行の準備に合わせて、留守中の防犯対策をまとめました。',
+    conclusion: '配達の変更は前日までに。出発当日は最後に家を出る人が、窓から玄関まで一周して鍵を確認します。',
+    readMinutes: 2,
+    updatedAt: '2026-12-28',
+    productQuery: 'place=window',
+    securitySlug: 'window-security',
+    source: { label:'警察庁「住まいる防犯110番」',url:'https://www.npa.go.jp/safetylife/seianki26/theme_a/a_e_1_main.html' },
+    sections: [
+      {heading:'前日までに、玄関先に届くものを確認', paragraphs:[
+        '旅行の予約は済んでいても、定期便の到着日は忘れがちです。家族それぞれの注文履歴を開き、帰宅までに届く荷物を確認しましょう。',
+        '警察庁は、郵便受けにたまった新聞や手紙が留守を示す手がかりになると説明しています。新聞の一時停止は、販売店に早めに相談してください。'
+      ], bullets:['新聞の配達を止める日と再開日を確認した','定期便と置き配の予定を見直した','出発前に郵便受けを空にする人を決めた']},
+      {heading:'当日は、最後に使った窓から回る', paragraphs:[
+        'たとえば出発の朝に洗濯物を取り込んだなら、最初に見るのはベランダの窓です。前夜に鍵をかけていても、朝の家事で開け直していることがあります。',
+        '玄関に戻るまでの順番を家に合わせて決めます。リビングから洗面所、浴室、勝手口、玄関と一筆書きにすると、家族に頼むときも伝えやすくなります。'
+      ], bullets:['ベランダと各部屋の窓を施錠した','浴室やトイレの小窓を確認した','勝手口と玄関の鍵を確認した']},
+      {heading:'家族が別々に出る日は、最後の人に引き継ぐ', paragraphs:[
+        '「窓は確認済み。駐車場に荷物を運んだので、勝手口だけもう一度お願い」と、確認が残った場所を具体的に伝えます。',
+        '確認中に閉まりにくい窓が見つかったら、場所と状態をメモしておきましょう。賃貸なら管理会社に相談し、修理が必要かを確かめてから補助錠を検討します。'
+      ]},
+      {heading:'帰宅してから、止めていた配達を確認', paragraphs:['出発前に控えた予定と照らし合わせ、新聞や定期便がいつ再開するかを確認します。郵便物の保管を依頼した場合は、帰宅当日に届くとは限りません。不在届の期間と配達予定を確認しましょう。']}
+    ]
+  },
   {
     slug: 'security-camera-sd-card-no-subscription',
     title: '月額なし・SDカード録画の防犯カメラは使える？選ぶ前の5つの確認点',
@@ -230,3 +259,19 @@ export const seoArticles: SeoArticle[] = [
     ]
   }
 ];
+
+const journal = import.meta.glob<SeoArticle>('./journal/*.json', {eager:true, import:'default'});
+const known = new Set(originals.map(a=>a.slug));
+for (const [path, item] of Object.entries(journal)) {
+  if (path !== './journal/'+item.slug+'.json' || !/^[a-z0-9-]+$/.test(item.slug) ||
+      known.has(item.slug) || !item.title?.trim() || !item.description?.trim() ||
+      !item.conclusion?.trim() || !item.category || !(item.readMinutes>0) ||
+      !item.source?.url.startsWith('https://') || !item.source.label ||
+      !item.publishedAt || !Number.isFinite(Date.parse(item.publishedAt)) ||
+      !Number.isFinite(Date.parse(item.updatedAt)) || item.updatedAt<item.publishedAt ||
+      !(item.sections?.length >= 4) || item.sections.some(s=>!s.heading || !s.paragraphs?.length)) {
+    throw new Error('記事の必須項目、日付、重複を確認してください '+path);
+  }
+  known.add(item.slug);
+}
+export const seoArticles = [...Object.values(journal),...originals].sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));

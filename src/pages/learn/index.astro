@@ -17,7 +17,7 @@ const categories = [...new Set(seoArticles.map((article) => article.category))];
       </div>
       <div class="hero-stats">
         <span><small>公開中</small><strong>{seoArticles.length}記事</strong></span>
-        <span><small>更新</small><strong>2026.08.31</strong></span>
+        <span><small>更新</small><strong>{seoArticles.map(a=>a.updatedAt).sort().at(-1)?.replaceAll('-','.')}</strong></span>
         <span><small>参考</small><strong>公的情報を確認</strong></span>
       </div>
     </div>

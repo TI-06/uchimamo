@@ -11,10 +11,10 @@ const categoryLabels = {
   light: 'センサーライト'
 } as const;
 const price = product.price > 0 ? `¥${product.price.toLocaleString('ja-JP')}` : '価格確認中';
-const checkedAt = new Intl.DateTimeFormat('ja-JP', { year:'numeric', month:'numeric', day:'numeric' }).format(new Date(product.lastSeenAt));
-const routeLabel = product.publicationRoute === 'new' ? '新着・レビュー蓄積中' : '人気商品';
+const checkedAt = new Intl.DateTimeFormat('ja-JP', { timeZone:'Asia/Tokyo', year:'numeric', month:'numeric', day:'numeric' }).format(new Date(product.lastSeenAt));
+const routeLabel = product.publicationRoute === 'new' ? '自動掲載' : '人気商品';
 const routeNote = product.publicationRoute === 'new'
-  ? '新しく発掘した現行商品です。楽天レビューは蓄積中のため、詳細仕様とあわせて確認を進めています。'
+  ? '設置方法や対応機種などの仕様は、楽天市場の商品ページでご確認ください。'
   : '楽天市場で一定のレビュー実績があり、ウチマモの自動発掘基準を満たした商品です。詳細仕様は確認中です。';
 ---
 <article class="discovered-card" data-discovered-card data-category={product.category}>

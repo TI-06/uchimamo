@@ -10,6 +10,7 @@ export interface GuideSource {
 }
 
 export interface Guide {
+  updatedAt?: string;
   slug: string;
   title: string;
   description: string;

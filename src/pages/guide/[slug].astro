@@ -1,4 +1,5 @@
 ---
+import RelatedReading from '../../components/RelatedReading.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { guides, type Guide } from '../../data/guides';
 import { absoluteUrl, normalizeSiteUrl } from '../../lib/seo';
@@ -21,17 +22,17 @@ const articleJsonLd = {
   author: { '@type': 'Organization', name: 'ウチマモ' },
   publisher: { '@type': 'Organization', name: 'ウチマモ' },
   datePublished: '2026-08-19',
-  dateModified: '2026-08-19'
+  dateModified: guide.updatedAt ?? '2026-08-19'
 };
 const productHref = guide.productQuery ? `/products/?${guide.productQuery}` : '/products/';
 ---
-<BaseLayout title={`${guide.title}｜ウチマモ`} description={guide.description}>
+<BaseLayout ogType="article" title={`${guide.title}｜ウチマモ`} description={guide.description}>
   <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} /></Fragment>
   <div class="site-container breadcrumb"><a href="/">TOP</a><span>›</span><a href="/guide/">防犯ガイド</a><span>›</span><b>{guide.category}</b></div>
   <article class="article">
     <header class="article-hero">
       <div class="site-container article-narrow">
-        <div class="meta"><span class="category">{guide.category}</span><span>{guide.readMinutes}分で読めます</span><span>更新 2026.08.19</span><a href="/about/">編集方針</a></div>
+        <div class="meta"><span class="category">{guide.category}</span><span>{guide.readMinutes}分で読めます</span><span>更新 {(guide.updatedAt ?? '2026-08-19').replaceAll('-', '.')}</span><a href="/about/">編集方針</a></div>
         <h1>{guide.title}</h1>
         <p class="lead">{guide.description}</p>
         <div class="reader-line"><small>この記事はこんな人向け</small><strong>{guide.category}の防犯を、商品購入の前に順序立てて考えたい人</strong></div>
@@ -60,6 +61,7 @@ const productHref = guide.productQuery ? `/products/?${guide.productQuery}` : '/
 
         <section class="article-note"><span>PR / EDITORIAL POLICY</span><p>関連商品へのリンクにはアフィリエイト広告を含む場合があります。商品評価は広告報酬ではなく、設置条件・機能・維持しやすさなどウチマモの選定軸で整理しています。</p><a href="/affiliate-policy/">広告掲載方針を見る →</a></section>
 
+        <RelatedReading slug={guide.slug} />
         <section class="article-cta"><div><span class="eyebrow">NEXT ACTION</span><h2>条件に合う商品だけに絞り込む</h2><p>工事・Wi-Fi・電源などの条件から、このガイドに関連する防犯用品を比較できます。</p></div><a class="btn-primary" href={productHref}>関連商品を探す <span>→</span></a></section>
       </div>
 

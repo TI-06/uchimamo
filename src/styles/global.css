@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --navy-950: #071421;
-  --navy-900: #0d2134;
+  --navy-950: #10393c;
+  --navy-900: #125553;
   --navy-800: #18344d;
-  --blue-700: #245f9f;
+  --blue-700: #11665d;
   --blue-600: #2f73b9;
   --blue-500: #4a8dcb;
-  --blue-100: #edf5fb;
+  --blue-100: #e2ede5;
   --cyan-100: #eef9fb;
   --green-600: #28755d;
   --green-100: #edf7f2;
@@ -23,7 +23,7 @@
   --slate-300: #d3dae0;
   --slate-200: #e4e8ec;
   --slate-100: #f1f3f5;
-  --warm-50: #f8f8f6;
+  --warm-50: #f9f8f2;
   --warm-100: #f3f2ef;
   --white: #ffffff;
   --shadow-sm: 0 8px 24px rgba(7, 20, 33, 0.045);
@@ -97,3 +97,5 @@ img { max-width: 100%; display: block; }
   .btn-primary, .btn-secondary { width: 100%; }
   .section-lead { font-size:.86rem; }
 }
+
+main :is(.article-section,.article-body) p { line-height:2; }

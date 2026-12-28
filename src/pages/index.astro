@@ -1,141 +1,86 @@
 ---
-import '../styles/home.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductCard from '../components/ProductCard.astro';
-import productsJson from '../data/products.json';
-import cacheJson from '../data/rakuten-cache.json';
-import discoveredJson from '../data/discovered-products.json';
-import type { Product } from '../types/product';
-import type { DiscoveredProduct } from '../types/discovered-product';
-import type { RakutenCacheItem } from '../lib/rakuten';
-
-const products = productsJson as Product[];
-const cache = cacheJson as Record<string, RakutenCacheItem>;
-const discoveredProducts = discoveredJson as DiscoveredProduct[];
-const places = [
-  { label:'玄関', slug:'entrance', desc:'スマートロック・ドア周り', icon:'<svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4v-9.5Z"/><path d="M9 20v-7h6v7"/></svg>' },
-  { label:'窓', slug:'window', desc:'開閉センサー・補助錠', icon:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 4v16M4 12h16"/></svg>' },
-  { label:'駐車場', slug:'parking', desc:'屋外カメラ・ライト', icon:'<svg viewBox="0 0 24 24"><path d="M4 15h16l-1.5-5H5.5L4 15Z"/><path d="M6 15v3M18 15v3M7 10l1.5-3h7L17 10"/></svg>' },
-  { label:'庭', slug:'garden', desc:'カメラ・人感ライト', icon:'<svg viewBox="0 0 24 24"><path d="M12 20v-9M12 13c-4 0-6-2.5-6-6 4 0 6 2.5 6 6ZM12 16c4 0 6-2.2 6-5.5-4 0-6 2.2-6 5.5Z"/></svg>' },
-  { label:'勝手口', slug:'backdoor', desc:'センサー・カメラ', icon:'<svg viewBox="0 0 24 24"><path d="M6 20V5l12-2v17H6Z"/><circle cx="15" cy="12" r=".8" fill="currentColor" stroke="none"/></svg>' },
-  { label:'室内', slug:'indoor', desc:'見守り・異常検知', icon:'<svg viewBox="0 0 24 24"><path d="M3 12c2.4-3.3 5.4-5 9-5s6.6 1.7 9 5c-2.4 3.3-5.4 5-9 5s-6.6-1.7-9-5Z"/><circle cx="12" cy="12" r="2.5"/></svg>' }
+import DiscoveredProductCard from '../components/DiscoveredProductCard.astro';
+import feed from '../data/discovered-products.json';
+import { highlights } from '../../scripts/market-feed.mjs';
+import { guides } from '../data/guides';
+import { seoArticles } from '../data/seo-articles';
+const picks = highlights(feed);
+const topics = [
+  ['玄関','宅配の受け取り、ドアを開ける前にできることは？','/learn/delivery-entrance-security/'],
+  ['窓','窓の補助錠はどこに付ける？ 後付けするときの選び方','/learn/window-supplementary-lock-selection/'],
+  ['駐車場','電源がない駐車場に、防犯カメラを付けるには？','/guide/parking-camera-no-power/']
 ];
-const conditions = [['工事・穴あけ不要','no-drilling'],['Wi-Fi不要','no-wifi'],['コンセント電源不要','no-power'],['月額不要','no-monthly-fee'],['ソーラー','solar']];
-const pickupIds = ['switchbot-lock-ultra','tapo-outdoor-battery-camera','window-sensor'];
-const pickupProducts = pickupIds.map((id) => products.find((item) => item.id === id)).filter((item): item is Product => Boolean(item));
-const latestCheckedAt = Object.values(cache).map((item) => item.fetchedAt).filter(Boolean).sort().at(-1);
-const latestCheckedLabel = latestCheckedAt ? new Intl.DateTimeFormat('ja-JP', { year:'numeric', month:'long', day:'numeric' }).format(new Date(latestCheckedAt)) : '確認中';
+const articles = [...seoArticles.map(a=>({...a,href:'/learn/'+a.slug+'/'})), ...guides.map(g=>({...g,href:'/guide/'+g.slug+'/'}))];
 ---
-<BaseLayout
-  title="ウチマモ｜工事なしで始める、わが家の防犯"
-  description="30秒診断、条件検索、3商品比較から、自分の家に合う工事不要・後付け防犯を選べる家庭防犯サービス。"
->
-  <section class="home-hero">
-    <div class="site-container hero-grid">
-      <div class="hero-copy">
-        <div class="hero-badge"><span></span> 工事不要・後付け防犯に特化</div>
-        <h1>家の防犯、<br /><em>何から始めればいい？</em></h1>
-        <p class="hero-lead">住まい・守りたい場所・Wi-Fi・電源・予算。6つの質問に答えるだけで、あなたの家で優先したい対策と商品候補を整理します。</p>
-        <div class="hero-actions">
-          <a class="btn-primary hero-primary" href="/diagnosis/">30秒で防犯診断 <span>→</span></a>
-          <a class="btn-secondary" href="/products/">商品を探す</a>
-        </div>
-        <div class="hero-proof"><span>登録不要</span><span>完全無料</span><span>広告単価で診断順位を変えません</span></div>
-      </div>
-
-      <div class="diagnosis-preview" aria-label="30秒防犯診断の結果イメージ">
-        <div class="preview-head">
-          <div><small>UCHIMAMO QUICK CHECK</small><strong>30秒診断でわかること</strong></div>
-          <span>入力は6問</span>
-        </div>
-        <div class="preview-steps">
-          <div class="preview-step">
-            <div><span>01 住まい</span><small>住居タイプ</small></div>
-            <strong>戸建て</strong>
-          </div>
-          <div class="preview-step">
-            <div><span>02 気になる場所</span><small>複数選択OK</small></div>
-            <div class="preview-chips"><b>玄関</b><b>駐車場</b></div>
-          </div>
-          <div class="preview-step">
-            <div><span>03 設置条件</span><small>工事・維持費</small></div>
-            <div class="preview-chips"><b>穴あけNG</b><b>月額なし</b></div>
-          </div>
-        </div>
-        <div class="preview-result">
-          <div class="result-kicker"><span>RESULT PREVIEW</span><i>サンプル</i></div>
-          <h2>あなたなら、まずこの3対策</h2>
-          <ol>
-            <li><span>01</span><div><strong>玄関を後付けスマートロック化</strong><small>穴あけなしで施錠管理を強化</small></div></li>
-            <li><span>02</span><div><strong>駐車場にバッテリーカメラ</strong><small>電源工事を抑えて屋外を見守る</small></div></li>
-            <li><span>03</span><div><strong>死角へセンサーライト</strong><small>月額不要で夜間の抑止を追加</small></div></li>
-          </ol>
-          <a href="/diagnosis/">30秒診断を始める <span>→</span></a>
-        </div>
-      </div>
-    </div>
+<BaseLayout title="家の防犯対策と防犯用品の選び方｜ウチマモ" description="玄関の宅配対応、窓の補助錠、電源のない駐車場など、住まいの悩みから防犯対策を探せます。設置条件に合う防犯用品の比較と無料診断も。" ogImage="/home-evening.webp">
+ <div class="journal site-container">
+  <a class="feature" href="/guide/house-security-diy-order/">
+    <div><small>特集　／　戸建ての防犯</small><h1>わが家の防犯、<br/>まずどこから？</h1>
+    <p>玄関、窓、家のまわり。防犯用品を買う前に、家族で確認したいポイントを順番に紹介します。</p>
+    <b>特集を読む　→</b></div>
+    <img src="/home-evening.webp" width="1080" height="720" fetchpriority="high" alt="夕暮れの戸建てと玄関灯" />
+  </a>
+  <div class="row"><h2>悩みから記事を探す</h2><a href="#articles">記事一覧　→</a></div>
+  <div class="topics">{topics.map(([label,title,url],i)=><a class="topic" href={url}><small>0{i+1}　{label}</small><strong>{title}</strong></a>)}</div>
+  <nav class="paths" aria-label="防犯用品選び"><a href="/diagnosis/">30秒診断 →</a><a href="/products/">条件から探す →</a><a href="/compare/">最大3商品を比較 →</a></nav>
+  <a class="season" href="/learn/home-security-before-travel/">帰省・旅行の前に　留守中の防犯チェックリスト　→</a>
+  <section id="articles">
+    <div class="row"><h2>防犯記事の一覧 <small>全{articles.length}本</small></h2><a href="/learn/">防犯の選び方 →</a></div>
+    <input type="search" id="find-article" aria-label="防犯記事を検索" placeholder="キーワードで探す　例：賃貸、Wi-Fi、補助錠" />
+    <div class="reading">{articles.map(a=><a href={a.href} data-reading><small>{a.category}</small>{a.title}</a>)}</div>
+    <p id="no-articles" hidden>該当する記事がありません。別の言葉で検索してください。</p>
+    <button id="more-articles" hidden>すべての記事を表示 ↓</button>
   </section>
-
-  <section class="quick-start">
-    <div class="site-container quick-grid">
-      <a href="/diagnosis/" class="quick-card quick-primary">
-        <span class="quick-number">01</span><small>DIAGNOSIS</small><strong>30秒診断</strong><p>何を買えばいいか分からない人へ。住まいから優先順位を整理。</p><b>診断する →</b>
-      </a>
-      <a href="/products/" class="quick-card">
-        <span class="quick-number">02</span><small>FINDER</small><strong>条件から探す</strong><p>工事不要・Wi-Fi不要・月額なしなど、設置条件から絞り込み。</p><b>商品を探す →</b>
-      </a>
-      <a href="/compare/" class="quick-card">
-        <span class="quick-number">03</span><small>COMPARE</small><strong>3商品を比較</strong><p>価格、設置、通信、維持費の違いを最大3商品で横並び比較。</p><b>比較する →</b>
-      </a>
-    </div>
-  </section>
-
-  <section class="trust-strip">
-    <div class="site-container trust-grid">
-      <div><small>CATALOG</small><strong>編集済み {products.length}商品</strong><span>{discoveredProducts.length > 0 ? `+ 自動発掘 ${discoveredProducts.length}商品` : '自動発掘は毎日更新'}</span></div>
-      <div><small>UPDATED</small><strong>{latestCheckedLabel}</strong><span>楽天商品情報を定期確認</span></div>
-      <div><small>TRANSPARENT</small><strong>評価軸を公開</strong><a href="/about/">評価方法を見る →</a></div>
-      <div><small>PR POLICY</small><strong>広告掲載方針を明示</strong><a href="/affiliate-policy/">掲載方針を見る →</a></div>
-    </div>
-  </section>
-
-  <section class="section home-place-section">
-    <div class="site-container">
-      <div class="section-head"><div><span class="eyebrow">BY PLACE</span><h2 class="section-title">守りたい場所から探す</h2><p class="section-lead">商品名を知らなくても大丈夫。気になる場所から、必要な対策と対応商品を逆引きできます。</p></div></div>
-      <div class="place-grid">
-        {places.map((place) => <a class="place-card" href={`/products/?place=${place.slug}`}><span class="place-icon" aria-hidden="true" set:html={place.icon}></span><div><strong>{place.label}</strong><small>{place.desc}</small></div><b>→</b></a>)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-soft">
-    <div class="site-container condition-layout">
-      <div class="condition-copy"><span class="eyebrow">BY CONDITION</span><h2 class="section-title">家の条件に合うものだけ。</h2><p class="section-lead">「壁に穴を開けたくない」「Wi-Fiがない」「月額を払いたくない」。実際の住まいで譲れない条件から候補を絞れます。</p><a class="editorial-link" href="/guide/">設置条件の考え方を読む →</a></div>
-      <div class="condition-grid">{conditions.map(([label,key],i) => <a href={`/products/?condition=${key}`}><span>{String(i+1).padStart(2,'0')}</span><strong>{label}</strong><small>対応商品を見る →</small></a>)}</div>
-    </div>
-  </section>
-
-  <section class="section pickup-section">
-    <div class="site-container">
-      <div class="product-heading"><div><span class="eyebrow">EDITOR'S PICK</span><h2 class="section-title">場所別に、まず比較したい3商品</h2><p class="section-lead">玄関・屋外・窓。家の防犯で優先しやすい3つの場所から、代表候補を1商品ずつ選んでいます。</p></div><a href="/products/">すべての商品を見る →</a></div>
-      <div class="pickup-labels"><span>玄関</span><span>屋外</span><span>窓</span></div>
-      <div class="grid-3">{pickupProducts.map((product) => <ProductCard product={product} rakuten={cache[product.id]} />)}</div>
-      <div class="pickup-note"><span>商品情報: {latestCheckedLabel}確認</span><a href="/about/">ウチマモの評価基準を見る →</a></div>
-    </div>
-  </section>
-
-  <section class="section editorial-section">
-    <div class="site-container editorial-layout">
-      <div><span class="eyebrow">SECURITY GUIDE</span><h2 class="section-title">商品を買う前に、対策の順番を知る。</h2><p class="section-lead">防犯用品は高いものを買えば安心、ではありません。玄関・窓・屋外など、侵入経路と設置条件から順番を決めることが大切です。</p><a class="btn-secondary" href="/guide/">防犯ガイドを読む</a><a class="editorial-link" href="/learn/">悩み別の選び方を読む →</a></div>
-      <div class="guide-list">
-        <a href="/guide/house-security-diy-order/"><span>01</span><div><small>戸建て</small><strong>玄関・窓・駐車場の優先順位</strong></div><b>→</b></a>
-        <a href="/guide/outdoor-camera-no-drilling/"><span>02</span><div><small>屋外カメラ</small><strong>穴あけ不要で設置する考え方</strong></div><b>→</b></a>
-        <a href="/guide/security-camera-no-wifi/"><span>03</span><div><small>通信</small><strong>Wi-Fiなしで使えるカメラの選び方</strong></div><b>→</b></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section diagnose-band">
-    <div class="site-container diagnose-inner"><div><span>NOT SURE WHERE TO START?</span><h2>あなたの家に必要な対策を、30秒で整理。</h2><p>商品名を知らなくても大丈夫。住まいの条件から候補と優先順位を出します。</p></div><a class="btn-primary" href="/diagnosis/">無料で防犯診断 <span>→</span></a></div>
-  </section>
+  <div class="row"><h2>楽天市場の防犯用品</h2><a href="/products/">商品一覧　→</a></div>
+  {picks.length ? <><p>PR　楽天市場から自動発掘した商品のうち、直近48時間に価格を確認できたものを掲載しています。診断・比較には、仕様を確認した編集済み商品のみを使います。</p>
+   <div class="topics">{picks.map(product=><DiscoveredProductCard product={product}/>)}</div></> :
+   <p>楽天市場の掲載情報を確認中です。<a href="/security/">設置条件から探す →</a></p>}
+  <details><summary>30秒診断でわかること</summary>
+    <p>入力例　01 住まい（戸建て）／ 02 気になる場所（玄関・窓）／ 03 設置条件（穴あけ不可）</p>
+    <strong>結果例　あなたなら、まずこの3対策</strong>
+    <p>玄関の施錠を確認する、窓に補助錠が付くかを調べる、開閉センサーの設置場所を決める。</p>
+  </details>
+  <div class="row"><h2>わが家に合う対策は？</h2><a href="/diagnosis/"><b>無料診断　→</b></a></div>
+ </div>
 </BaseLayout>
+<script>
+ const search = document.querySelector<HTMLInputElement>('#find-article')!;
+ const more = document.querySelector<HTMLButtonElement>('#more-articles')!;
+ const links = [...document.querySelectorAll<HTMLElement>('[data-reading]')];
+ const normalize = (text:string) => text.normalize('NFKC').toLowerCase().replace(/[ー‐−‑–—-]/g,'');
+ function filter(expanded=false) {
+   const query = normalize(search.value.trim());
+   let count=0;
+   for(const link of links) {
+     const match = normalize(link.textContent || '').includes(query);
+     if(match) count++;
+     link.hidden = !match || (!query && !expanded && count>6);
+   }
+   more.hidden = !!query || expanded || count<=6;
+   document.getElementById('no-articles')!.hidden = count>0;
+ }
+ search.addEventListener('input',()=>filter());
+ more.addEventListener('click',()=>filter(true));
+ filter();
+</script>
+<style>
+.paths{display:flex;justify-content:center;gap:5%;border-block:1px solid #c7d4ce;padding:13px 0;font-weight:bold;font-size:clamp(11px,2.7vw,16px)}
+.paths a:hover{text-decoration:underline}
+.row h2 small{font-size:.65em}
+details{margin-top:30px;padding:20px;background:#e2ede5;border-radius:12px}
+summary{cursor:pointer;font-weight:bold}details p{margin:12px 0}
+.season{display:block;background:#f7e9ca;padding:16px 22px;border-radius:12px;font-weight:bold;margin:14px 0}
+.journal{padding:22px 0 64px;color:#11393c}
+.row,.feature{display:flex;align-items:center;justify-content:space-between}
+b,button{background:#125553;color:white;padding:12px 20px;border-radius:30px;font-size:14px;display:inline-block;cursor:pointer}
+#articles{scroll-margin-top:92px}
+input{background:white;border:1px solid #95ada8;border-radius:10px;width:100%;padding:14px;font-size:16px}
+.reading{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-bottom:16px}
+.reading a{padding:16px 0;border-bottom:1px solid #c7d4ce;font-weight:600}
+.reading small{display:block;color:#13716a}
+a:hover strong,.reading a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.reading{grid-template-columns:1fr}.journal{padding-top:10px}.topics :global(.discovered-card){margin-bottom:14px}}
+.feature{display:grid;grid-template-columns:47% 53%;align-items:center;background:#e2ede5;border-radius:20px;overflow:hidden}.feature div{padding:8%}.feature img{width:100%;height:100%;object-fit:cover}.feature small,.topic small{color:#13716a;font-weight:bold;letter-spacing:.12em}h1{font:700 clamp(29px,3.3vw,45px)/1.45 'Yu Mincho','Hiragino Mincho ProN','Noto Serif CJK JP',serif;margin:14px 0}p{line-height:1.9;margin:0 0 22px;font-size:15px}.row{margin:32px 0 16px}.row h2{margin:0;font-size:24px}.row a{font-size:14px}.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.topic{border-top:2px solid #175954;padding:18px 0;display:grid;gap:10px}.topic strong{font-size:19px;line-height:1.65}
+@media(max-width:760px){b{padding:10px 14px;font-size:13px}.feature,.topics{grid-template-columns:1fr;gap:0}.feature img{grid-row:1;height:185px}.feature div{padding:20px}h1{font-size:26px;margin:8px 0}p{font-size:14px;margin-bottom:14px}.row{margin:22px 0 12px}.row h2{font-size:20px}.topic{gap:4px;padding:12px 0}.topic strong{font-size:16px}}
+</style>

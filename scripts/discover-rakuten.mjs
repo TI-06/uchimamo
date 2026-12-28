@@ -1,4 +1,5 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { request } from './rakuten-request.mjs';
+import { readFile, writeFile, appendFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { discoveryConfig, evaluateCandidate, firstImageUrl } from './discovery-policy.mjs';
 
@@ -316,7 +317,7 @@ export async function runDiscovery({ fetchImpl = fetch, now = new Date() } = {})
   for (const [index, { rule, sort }] of queries.entries()) {
     const url = buildSearchUrl(rule, sort, RAKUTEN_APP_ID, RAKUTEN_AFFILIATE_ID);
     try {
-      const response = await fetchImpl(url, {
+      const response = await request(fetchImpl, url, {
         headers: {
           accessKey: RAKUTEN_ACCESS_KEY,
           Referer: RAKUTEN_REFERER,
@@ -345,11 +346,46 @@ export async function runDiscovery({ fetchImpl = fetch, now = new Date() } = {})
       errors.push({ rule: rule.id, sort, message: error instanceof Error ? error.message : String(error) });
       console.error(`[discovery:error] ${rule.id} ${sort}: ${errors.at(-1).message}`);
     }
-    if (index < queries.length - 1) await sleep(1100);
+    if (index < queries.length - 1) await sleep(1300);
   }
 
   if (successfulQueries === 0) {
     throw new Error(`楽天商品発掘に成功した検索が0件です。既存JSONは保持します。errors=${errors.length}`);
+  }
+
+  // Keyword searches only return the first page. Recheck previously listed
+  // items by exact code, oldest first, without promoting unverified matches.
+  const pending = previousCandidates.filter(row => row.status === 'published'
+    && !incomingByCode.has(row.itemCode) && !curated.itemCodes.has(row.itemCode))
+    .sort((a,b) => String(a.lastSeenAt).localeCompare(String(b.lastSeenAt)));
+  let rechecked = 0;
+  for (const row of pending.slice(0, 100)) {
+    const rule = discoveryConfig.rules.find(r => r.category === row.category && r.keyword === row.sourceKeyword);
+    if (!rule) continue;
+    await sleep(1300);
+    const url = buildSearchUrl(rule, '-updateTimestamp', RAKUTEN_APP_ID, RAKUTEN_AFFILIATE_ID);
+    for (const key of ['keyword','sort','field','NGKeyword','minPrice','maxPrice']) url.searchParams.delete(key);
+    url.searchParams.set('itemCode', row.itemCode);
+    try {
+      const response = await request(fetchImpl, url, { headers: {
+        accessKey: RAKUTEN_ACCESS_KEY, Referer: RAKUTEN_REFERER, Origin: RAKUTEN_ORIGIN, 'User-Agent': USER_AGENT
+      }});
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const item = extractRows(await response.json()).find(r => r.itemCode === row.itemCode);
+      const candidate = item && normalizeCandidate(item, rule, nowIso);
+      if (candidate && candidate.detectedBrand === row.detectedBrand &&
+          candidate.modelIdentity === row.modelIdentity && !matchesCuratedModel(candidate.name, row.category, curated.products)) {
+        incomingByCode.set(row.itemCode, candidate);
+      } else {
+        row.status = 'candidate';
+        row.coreEligible = false;
+        row.publicationRoute = '';
+        row.reasons = [item ? 'identity-changed' : 'not-available'];
+      }
+      rechecked++;
+    } catch (error) {
+      errors.push({rule:rule.id, sort:'itemCode', message:String(error.message).match(/^HTTP [0-9]{3}/ )?.[0] || 'recheck failed'});
+    }
   }
 
   const incoming = [...incomingByCode.values()];
@@ -372,6 +408,17 @@ export async function runDiscovery({ fetchImpl = fetch, now = new Date() } = {})
   await writeFile(SUMMARY_PATH, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
 
   console.log(`楽天商品発掘サマリー: ${JSON.stringify(summary)}`);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const review = merged.filter(row => row.lastSeenAt === nowIso && row.status === 'candidate'
+      && row.reasons?.includes('model-identity-required')
+      && row.reasons.every(r => r === 'model-identity-required' || r.startsWith('review-') || r.startsWith('quality-')));
+    const changed = pending.filter(row => row.reasons?.includes('identity-changed'));
+    const report = ['## 新商品の掲載判定', '既掲載の再照会成功 ' + rechecked + '件 / 対象 ' + pending.length + '件',
+      ...changed.map(row => '- ' + String(row.itemCode).replace(/[^a-z0-9:_-]/gi,'') + '（型番・ブランド要確認）'), '取得 ' + incoming.length + '件 / 型番の確認候補 ' + review.length + '件',
+      ...review.map(row => '- ' + String(row.itemCode).replace(/[^a-z0-9:_-]/gi,'') + '（型番不明）')];
+    await appendFile(process.env.GITHUB_STEP_SUMMARY, report.join('\n') + '\n');
+  }
+  if (errors.length || !incoming.length) console.warn('::warning::楽天の商品候補の取得結果を確認してください。');
   return { ...summary, errors, candidates: merged, published: publicRows };
 }
 
